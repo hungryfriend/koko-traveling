@@ -1,0 +1,17 @@
+# Attachments and local tool state
+.cloud-attachments/
+.freebuff/
+
+# Node / Astro build output
+node_modules/
+dist/
+.astro/
+
+# Local environment files (never commit secrets)
+.env
+.env.*
+*.local
+
+# OS / editor
+.DS_Store
+Thumbs.db

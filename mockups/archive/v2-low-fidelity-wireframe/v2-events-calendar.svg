@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1020" viewBox="0 0 1440 1020" role="img" aria-labelledby="title desc">
+  <title id="title">Koko Traveling V2 event calendar concept</title>
+  <desc id="desc">Island Field Journal calendar with tactile date tiles, agenda cards, filters, and an editorial event ticket panel.</desc>
+  <defs>
+    <pattern id="paper" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".55" fill="#9c8b6d" opacity=".18"/><circle cx="12" cy="11" r=".4" fill="#9c8b6d" opacity=".13"/></pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#1d3029" flood-opacity=".12"/></filter>
+  </defs>
+  <rect width="1440" height="1020" fill="#F2E9D7"/><rect width="1440" height="1020" fill="url(#paper)"/>
+  <rect x="0" y="0" width="1440" height="92" fill="#183C35"/><path d="M0 90H1440" stroke="#C4A36C" stroke-width="2"/>
+  <text x="70" y="58" fill="#F8F3E8" font-family="Georgia,serif" font-size="38" font-weight="bold" letter-spacing="2">KOKO.</text>
+  <text x="240" y="56" fill="#C4A36C" font-family="Arial,sans-serif" font-size="12" letter-spacing="3">FIELD JOURNAL / EVENTS</text>
+  <g fill="#F2E9D7" font-family="Arial,sans-serif" font-size="14"><text x="820" y="56">EVENTS</text><text x="920" y="56" opacity=".65">STORIES</text><text x="1022" y="56" opacity=".65">VIDEOS</text><text x="1122" y="56" opacity=".65">ABOUT</text></g>
+  <text x="70" y="150" fill="#A94E32" font-family="Courier New,monospace" font-size="13" letter-spacing="2">BALI FIRST · INDONESIA NEXT</text>
+  <text x="70" y="218" fill="#183C35" font-family="Georgia,serif" font-size="58" font-weight="bold">Find your next day out.</text>
+  <text x="72" y="259" fill="#58615A" font-family="Arial,sans-serif" font-size="18">A clear calendar of what’s on, where it happens and when to go.</text>
+  <!-- filters -->
+  <g filter="url(#shadow)">
+    <rect x="70" y="292" width="134" height="48" rx="7" fill="#183C35" stroke="#C4A36C" stroke-width="1.4"/>
+    <rect x="212" y="292" width="158" height="48" rx="7" fill="#F8F3E8" stroke="#C9B99D"/>
+    <rect x="378" y="292" width="168" height="48" rx="7" fill="#F8F3E8" stroke="#C9B99D"/>
+    <rect x="554" y="292" width="152" height="48" rx="7" fill="#F8F3E8" stroke="#C9B99D"/>
+    <rect x="714" y="292" width="170" height="48" rx="7" fill="#F8F3E8" stroke="#C9B99D"/>
+    <rect x="892" y="292" width="170" height="48" rx="7" fill="#F8F3E8" stroke="#C9B99D"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="13" text-anchor="middle"><text x="137" y="321" fill="#F8F3E8" font-weight="bold">BALI</text><text x="291" y="321" fill="#29332E">INDONESIA</text><text x="462" y="321" fill="#29332E">THIS WEEKEND</text><text x="630" y="321" fill="#29332E">ALL CATEGORIES</text><text x="799" y="321" fill="#29332E">ALL AREAS</text><text x="977" y="321" fill="#29332E">FREE / PAID</text></g>
+  <!-- calendar card -->
+  <rect x="70" y="374" width="800" height="560" rx="10" fill="#F8F3E8" stroke="#C9B99D" filter="url(#shadow)"/>
+  <text x="102" y="425" fill="#183C35" font-family="Georgia,serif" font-size="30" font-weight="bold">December 2026</text>
+  <text x="820" y="422" fill="#A94E32" font-family="Arial,sans-serif" font-size="13" text-anchor="end">‹ PREVIOUS     NEXT ›</text>
+  <g font-family="Arial,sans-serif" fill="#58615A" font-size="12" text-anchor="middle">
+    <text x="153" y="471">MON</text><text x="255" y="471">TUE</text><text x="357" y="471">WED</text><text x="459" y="471">THU</text><text x="561" y="471">FRI</text><text x="663" y="471">SAT</text><text x="765" y="471">SUN</text>
+  </g>
+  <path d="M98 489 H842" stroke="#D9CCB6"/>
+  <g stroke="#D9CCB6" stroke-width="1" fill="none"><path d="M204 489V882 M306 489V882 M408 489V882 M510 489V882 M612 489V882 M714 489V882"/><path d="M98 568H842 M98 647H842 M98 726H842 M98 805H842"/></g>
+  <!-- dates -->
+  <g font-family="Arial,sans-serif" font-size="15" fill="#29332E" text-anchor="middle">
+    <text x="153" y="523" fill="#9C9689">30</text><text x="255" y="523" fill="#9C9689">1</text><text x="357" y="523">2</text><text x="459" y="523">3</text><text x="561" y="523">4</text><text x="663" y="523">5</text><text x="765" y="523">6</text>
+    <text x="153" y="602">7</text><text x="255" y="602">8</text><text x="357" y="602">9</text><text x="459" y="602">10</text><text x="561" y="602">11</text><text x="663" y="602">12</text><text x="765" y="602">13</text>
+    <text x="153" y="681">14</text><text x="255" y="681">15</text><text x="357" y="681">16</text><text x="459" y="681">17</text><text x="561" y="681">18</text><text x="663" y="681">19</text><text x="765" y="681">20</text>
+    <text x="153" y="760">21</text><text x="255" y="760">22</text><text x="357" y="760">23</text><text x="459" y="760">24</text><text x="561" y="760">25</text><text x="663" y="760">26</text><text x="765" y="760">27</text>
+    <text x="153" y="839">28</text><text x="255" y="839">29</text><text x="357" y="839">30</text><text x="459" y="839">31</text><text x="561" y="839" fill="#9C9689">1</text><text x="663" y="839" fill="#9C9689">2</text><text x="765" y="839" fill="#9C9689">3</text>
+  </g>
+  <!-- selected date and event markers -->
+  <rect x="116" y="711" width="74" height="58" rx="8" fill="#183C35" stroke="#C4A36C" stroke-width="2" filter="url(#shadow)"/><text x="153" y="746" font-family="Arial,sans-serif" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold">21</text>
+  <g fill="#C56A45"><circle cx="663" cy="547" r="4"/><circle cx="765" cy="626" r="4"/><circle cx="255" cy="704" r="4"/><circle cx="561" cy="784" r="4"/><circle cx="663" cy="784" r="4"/><circle cx="765" cy="784" r="4"/><circle cx="459" cy="863" r="4"/></g>
+  <g font-family="Courier New,monospace" font-size="10" fill="#A94E32" text-anchor="middle"><text x="663" y="562">2</text><text x="765" y="641">1</text><text x="255" y="719">3</text><text x="561" y="799">4</text></g>
+  <text x="102" y="905" fill="#58615A" font-family="Arial,sans-serif" font-size="12">Date dots and counts show event days. Tap a date to see its agenda.</text>
+  <!-- selected date agenda panel -->
+  <rect x="900" y="374" width="470" height="560" rx="10" fill="#183C35" stroke="#C4A36C" filter="url(#shadow)"/>
+  <text x="936" y="425" fill="#C4A36C" font-family="Courier New,monospace" font-size="12" letter-spacing="2">SELECTED DAY</text>
+  <text x="936" y="476" fill="#F8F3E8" font-family="Georgia,serif" font-size="36" font-weight="bold">Monday, 21 Dec</text>
+  <text x="936" y="510" fill="#D8D8C9" font-family="Arial,sans-serif" font-size="14">3 events · Bali time (WITA)</text>
+  <path d="M936 536H1334" stroke="#6F887C"/>
+  <g>
+    <rect x="932" y="560" width="405" height="104" rx="7" fill="#F2E9D7"/>
+    <rect x="932" y="560" width="7" height="104" rx="3" fill="#C56A45"/>
+    <text x="958" y="588" fill="#A94E32" font-family="Courier New,monospace" font-size="11">17:00 · UBUD · CULTURE</text>
+    <text x="958" y="620" fill="#29332E" font-family="Georgia,serif" font-size="21" font-weight="bold">Cultural performance</text>
+    <text x="958" y="645" fill="#58615A" font-family="Arial,sans-serif" font-size="12">Concept example · details need verification</text>
+  </g>
+  <g>
+    <rect x="932" y="680" width="405" height="104" rx="7" fill="#F2E9D7"/>
+    <rect x="932" y="680" width="7" height="104" rx="3" fill="#C4A36C"/>
+    <text x="958" y="708" fill="#A94E32" font-family="Courier New,monospace" font-size="11">19:30 · SANUR · FOOD</text>
+    <text x="958" y="740" fill="#29332E" font-family="Georgia,serif" font-size="21" font-weight="bold">Night food market</text>
+    <text x="958" y="765" fill="#58615A" font-family="Arial,sans-serif" font-size="12">Concept example · details need verification</text>
+  </g>
+  <g>
+    <rect x="932" y="800" width="405" height="104" rx="7" fill="#F2E9D7"/>
+    <rect x="932" y="800" width="7" height="104" rx="3" fill="#C4A36C"/>
+    <text x="958" y="828" fill="#A94E32" font-family="Courier New,monospace" font-size="11">20:00 · CANGGU · MUSIC</text>
+    <text x="958" y="860" fill="#29332E" font-family="Georgia,serif" font-size="21" font-weight="bold">Live music session</text>
+    <text x="958" y="885" fill="#58615A" font-family="Arial,sans-serif" font-size="12">Concept example · details need verification</text>
+  </g>
+  <text x="70" y="981" fill="#58615A" font-family="Arial,sans-serif" font-size="12">Concept layout only. December 2026 dates and event examples are placeholders, not verified event listings.</text>
+  <text x="1370" y="981" fill="#58615A" font-family="Courier New,monospace" font-size="12" text-anchor="end">KOKO TRAVELING · ISLAND FIELD JOURNAL</text>
+</svg>
