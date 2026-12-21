@@ -108,10 +108,20 @@ File names may change if the implementation is clearer, but the responsibilities
 - [ ] Test missing-file and malformed-status failures.
 - [ ] Ensure only one active definition exists for each decision.
 
-### Task 0.2 — inspect the existing Cloudflare Worker
+### Task 0.2 — inspect the existing Cloudflare endpoint
 
-- [ ] Owner opens Cloudflare dashboard or runs Wrangler locally.
-- [ ] Record account label, Worker name, `workers.dev` hostname, asset binding status, route names, `wrangler` config location, compatibility date, Cron Trigger existence and deployment mechanism. Do not copy secret values.
+- [ ] Owner opens Cloudflare dashboard or runs Wrangler locally. Read-only inspection only: do not run `wrangler deploy`, `wrangler pages deploy` or any dashboard edit in Phase 0.
+- [ ] **Confirm the endpoint type: Worker or Pages.** The owner calls it a "Cloudflare page", but the URL is `https://koko.yoursmileistheremedy.workers.dev/`. Do not assume the type; verify with the checks below and record the answer.
+  - Hostname clue: Cloudflare assigns `*.workers.dev` only to Workers (`<worker-name>.<account-subdomain>.workers.dev`). Pages projects get `<project-name>.pages.dev`. So this URL points to a Worker named `koko` in the account subdomain `yoursmileistheremedy`. This is a clue only; confirm it.
+  - Dashboard: open **Workers & Pages**. A Worker named `koko` appears as a Worker (with Deployments/Versions, Settings → Bindings, Triggers/Cron, Observability). If instead there is a Pages project, it appears with Build settings, Functions and a `*.pages.dev` domain; record its name and whether it has any custom route that answers on the `workers.dev` host.
+  - Owner memory: ask whether the project was created with **Create Worker** (hello-world template) or via **Pages** (direct upload or Git integration). The "Hello World!" response is the default Worker template, which supports the Worker answer.
+  - Read-only CLI (owner logged in with `npx wrangler login`; commands only read account data): `npx wrangler whoami` (account and email — never print tokens), `npx wrangler deployments list --name koko` and `npx wrangler versions list --name koko` for a Worker; `npx wrangler pages project list` and `npx wrangler pages deployment list --project-name <name>` for Pages. A command that succeeds for one product and reports the name as not found for the other confirms the type.
+  - Record the evidence (which check, result, date) in `STATUS.md` and `docs/UNVERIFIED.md`. Never paste tokens, account secrets or full `whoami` output that contains credentials.
+- [ ] **What the answer changes for the V2 deploy plan:**
+  - If it is a **Worker** (expected): keep the V2 target — Workers Static Assets plus a small Worker API/Cron, built by Astro and deployed with `wrangler deploy` from GitHub Actions. In Phase 1 the Worker gains an `ASSETS` binding and `/api/*` routes; the existing `Hello World!` script is replaced only after owner approval and a recorded rollback. No Pages project or Pages Functions are used.
+  - If it is a **Pages** project: the V2 plan does not target Pages. Cloudflare currently recommends Workers with Static Assets for new static and full-stack projects. Default choice: create a separate Worker with Static Assets for Koko and keep the Pages project untouched as a rollback until the owner approves cutover. Switching V2 to Pages (static upload plus Pages Functions for the API) is an option only if the owner explicitly changes the deployment decision and `docs/DEPLOYMENT.md` is updated. Do not mix both models.
+  - If both exist (a Pages project and a Worker): record which one owns the `workers.dev` hostname; that one is the current public endpoint.
+- [ ] Record account label, Worker or Pages name, hostname, asset binding status, route names, `wrangler` config location, compatibility date, Cron Trigger existence and deployment mechanism. Do not copy secret values.
 - [ ] Inspect deployment history and decide whether this Worker can safely become the Koko V2 host or a new Worker is required.
 - [ ] Confirm rollback/export method before a deployment action.
 

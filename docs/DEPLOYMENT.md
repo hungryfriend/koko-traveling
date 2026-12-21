@@ -12,7 +12,29 @@ Use current official Astro/Cloudflare documentation. A static Astro build does n
 
 ## Existing Worker inspection is mandatory
 
-The owner supplied `https://koko.yoursmileistheremedy.workers.dev/`. It returned `Hello World!` during review, but that does not show which account settings, bindings, scripts, routes or build method are configured. In Phase 0, inspect in the Cloudflare dashboard/CLI without exposing secrets:
+The owner supplied `https://koko.yoursmileistheremedy.workers.dev/`. It returned `Hello World!` during review, but that does not show which account settings, bindings, scripts, routes or build method are configured.
+
+### First: confirm Worker or Pages
+
+The owner may call the endpoint a "Cloudflare page". Verify the product type before planning any deploy; do not rely on the word "page".
+
+| Check | Worker | Pages |
+|---|---|---|
+| Default hostname | `<worker>.<account-subdomain>.workers.dev` | `<project>.pages.dev` |
+| Dashboard location | Workers & Pages → Worker entry with Deployments/Versions, Settings → Bindings, Triggers/Cron | Workers & Pages → Pages project with Build settings, Functions, custom domains |
+| Read-only Wrangler commands | `npx wrangler deployments list --name <worker>`, `npx wrangler versions list --name <worker>` | `npx wrangler pages project list`, `npx wrangler pages deployment list --project-name <project>` |
+| Deploy command in V2 | `wrangler deploy` (Worker + `ASSETS` binding) | Not used by V2 |
+
+`koko.yoursmileistheremedy.workers.dev` has the Worker hostname shape: Worker `koko` in account subdomain `yoursmileistheremedy`. The `Hello World!` body is also the default Worker template. Confirm in the dashboard or with the read-only commands above and record the evidence.
+
+What the answer changes:
+
+- **Worker (expected):** the V2 plan stays as written — Astro static output served by Workers Static Assets, a small Worker for `/api/*` and Cron, deployed by `wrangler deploy` from GitHub Actions. The existing hello-world script is replaced only after owner approval and a recorded rollback.
+- **Pages project:** V2 does not target Pages. Cloudflare recommends Workers with Static Assets for new static and full-stack projects. Default: build Koko on a new Worker with Static Assets and leave the Pages project untouched as rollback until the owner approves cutover. Switching V2 to Pages requires an explicit owner decision and an update to this document. Do not mix Pages and Workers deployment models.
+
+All inspection commands are read-only. Phase 0 must not run `wrangler deploy`, `wrangler pages deploy`, or change dashboard settings.
+
+In Phase 0, inspect in the Cloudflare dashboard/CLI without exposing secrets:
 
 - Cloudflare account and Worker name.
 - `workers.dev` subdomain and route settings.
