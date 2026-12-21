@@ -110,7 +110,7 @@ File names may change if the implementation is clearer, but the responsibilities
 
 ### Task 0.2 — inspect the existing Cloudflare endpoint
 
-- [ ] Owner opens Cloudflare dashboard or runs Wrangler locally. Read-only inspection only: do not run `wrangler deploy`, `wrangler pages deploy` or any dashboard edit in Phase 0.
+- [x] Owner opens Cloudflare dashboard or runs Wrangler locally. Read-only inspection only: do not run `wrangler deploy`, `wrangler pages deploy` or any dashboard edit in Phase 0. (21 Dec 2026: owner found an entry named `koko` under Workers & Pages. Product type, bindings and Cron are still to be confirmed.)
 - [ ] **Confirm the endpoint type: Worker or Pages.** The owner calls it a "Cloudflare page", but the URL is `https://koko.yoursmileistheremedy.workers.dev/`. Do not assume the type; verify with the checks below and record the answer.
   - Hostname clue: Cloudflare assigns `*.workers.dev` only to Workers (`<worker-name>.<account-subdomain>.workers.dev`). Pages projects get `<project-name>.pages.dev`. So this URL points to a Worker named `koko` in the account subdomain `yoursmileistheremedy`. This is a clue only; confirm it.
   - Dashboard: open **Workers & Pages**. A Worker named `koko` appears as a Worker (with Deployments/Versions, Settings → Bindings, Triggers/Cron, Observability). If instead there is a Pages project, it appears with Build settings, Functions and a `*.pages.dev` domain; record its name and whether it has any custom route that answers on the `workers.dev` host.
