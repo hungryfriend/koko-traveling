@@ -1,0 +1,22 @@
+---
+import { type Locale, translate } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<section class="hero">
+  <h1>{translate(locale, 'home.heading')}</h1>
+  <p class="lede">{translate(locale, 'home.intro')}</p>
+</section>
+<section class="panel" aria-labelledby="status-heading">
+  <h2 id="status-heading">{translate(locale, 'home.status.heading')}</h2>
+  <p>{translate(locale, 'home.status.body')}</p>
+</section>
+<section class="panel" aria-labelledby="events-heading">
+  <h2 id="events-heading">{translate(locale, 'events.heading')}</h2>
+  <p>{translate(locale, 'events.empty')}</p>
+</section>

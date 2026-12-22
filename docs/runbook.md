@@ -38,27 +38,39 @@ Supabase Free projects may pause after a week of low activity. Do not rely on ar
 
 ## 5. Backup policy — database AND media
 
-Supabase Free does not include automatic daily backups. Maintain independent exports:
+Supabase Free does not include automatic daily backups. Database dumps do not contain Storage object bytes. Maintain independent exports from the owner's machine or a secure session:
 
-- Weekly: PostgreSQL logical dump using the supported Supabase CLI workflow.
-- Weekly: export/list and download all required Storage objects, preserving object paths and metadata/credits.
-- Encrypt backups before uploading to a private GitHub Actions artifact. Store the encryption key outside GitHub source and outside the artifact; never commit it.
-- Use a short, documented artifact retention policy. GitHub artifacts are temporary and are **not** a permanent archive.
-- Monthly: owner downloads the encrypted database + Storage bundle to a local/offline location under their control and verifies a checksum.
+- Database (schemas `public` + `app_private`, data and grants):
+  `SUPABASE_DB_URL='postgresql://...' bash scripts/backup-db.sh backups/db-<UTC-date>`
+  Output: `db.dump` (pg_dump custom format, checked with `SHA256SUMS`). Auth users and Storage objects are not in this dump.
+- Storage (object bytes + bucket settings + manifest with SHA-256 per object):
+  `SUPABASE_URL='https://<ref>.supabase.co' SUPABASE_SERVICE_ROLE_KEY='<secret>' node scripts/backup-storage.mjs --out backups/storage-<UTC-date>`
+- Keep the connection string and service-role key in environment variables only. Never echo them, paste them into logs or commit `backups/` (gitignored).
+- Weekly: run both. Monthly: owner copies `backups/` to an encrypted local/offline drive that the owner controls, verifies `sha256sum -c SHA256SUMS` and the storage manifest, then removes old copies from the machine.
+- GitHub Actions artifacts (if added later) are temporary and subject to GitHub retention limits; they are **not** a permanent archive. Encrypt before any upload and keep the key outside the artifact.
 - Before a schema migration or destructive edit: take an on-demand backup.
-- At least quarterly: restore database and media into a scratch project/local environment and verify links.
+- At least quarterly: run the restore procedure below into a scratch environment and record the result.
 
 Do not say “backup succeeded” when only the SQL dump ran. Database rows and Storage file bytes must both be included.
 
 ## 6. Restore procedure
 
-1. Create or select a scratch Supabase project within the owner's free-project allowance (do not create extra paid projects).
-2. Restore database schema/data using the current Supabase CLI procedure.
-3. Restore Storage buckets and objects, preserving paths, MIME types and metadata.
-4. Reapply/verify Auth settings, owner user, MFA, RLS, grants, Storage policies and database extensions.
-5. Test anonymous, non-owner and owner AAL2 behavior.
-6. Compare row counts, asset counts and checksums.
-7. Do not switch production until the owner approves and the target free plan is confirmed.
+1. Use a scratch Supabase Free project or a local Supabase Postgres container (never production; never create extra paid projects).
+2. Verify the backup checksum; `scripts/restore-db.sh` does this automatically when `SHA256SUMS` exists.
+3. Restore the database: `RESTORE_DB_URL='postgresql://...' bash scripts/restore-db.sh backups/db-<date>`
+   - The script **drops `public` and `app_private` in the target** and then restores them from the dump. Use a fresh or scratch target only.
+   - Hosts containing `supabase.co` / `supabase.com` are refused unless `ALLOW_REMOTE_RESTORE=1` is set on purpose for the scratch project.
+4. Re-apply Storage policies on the scratch project: run `supabase/migrations/20261222000400_storage_policies.sql` against it (the dump covers `public` + `app_private`; Storage policies live in the `storage` schema and are not part of the database dump). The migration is idempotent for policies and upserts the private `media` bucket.
+5. Restore Storage objects: `SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node scripts/restore-storage.mjs --in backups/storage-<date>`. The script verifies local checksums before upload, creates/updates buckets from the manifest, and re-downloads every object to verify checksums.
+6. Recreate or verify the owner Auth user and TOTP enrolment manually (Auth users are not in the database dump), then verify `app_private.admin_users`, grants, RLS and storage policies as in `supabase/tests/`.
+7. Compare row counts, category seed count, policy count, asset counts and checksums before switching anything. Do not switch production until the owner approves and the target free plan is confirmed.
+
+Restore evidence recorded 22 December 2026 (local scratch demo, not production):
+
+- Source: Supabase Postgres 17 container with all five migrations and one test place + event. `scripts/backup-db.sh` wrote `db.dump` (70,049 bytes) and `SHA256SUMS`.
+- Target: fresh Supabase Postgres 17 container. `scripts/restore-db.sh` restored it; checks: `places=1 events=1 categories=11 tables_rls=11 enums=7`, and role `anon` saw 1 published event and 1 place. The 42 `public`/`app_private` policies were restored; Storage policies are re-applied separately as in step 4.
+- Guards: restore refused a `*.supabase.co` host (exit 3) and a tampered dump failed the checksum check (exit 4).
+- Storage: `backup-storage.mjs`/`restore-storage.mjs` round-trip, tamper rejection, path-traversal rejection and checksum verification pass against a local Storage API test double in unit tests (`tests/unit/storage-scripts.test.ts`). A real hosted Storage restore is not yet performed because the Singapore project is empty and no credentials are stored on the build machine.
 
 ## 7. Admin MFA recovery
 
@@ -81,3 +93,21 @@ Follow `docs/china-test.md`. Do not buy a domain, paid proxy or paid China Netwo
 ## 10. Zero-cost check
 
 At each release, verify Cloudflare, Supabase and GitHub plan/usage dashboards. Do not enable paid plans, overage or trials. If any service indicates that the next action will incur a charge, stop and ask the owner for a no-cost fallback.
+
+## 11. Health monitoring
+
+- Health endpoint: `GET <site-or-preview-origin>/api/health` returns `{"status":"ok","service":"koko-traveling","version":"0.1.0"}` with `Cache-Control: no-store`.
+- Check with `node scripts/check-health.mjs <health-url>` (or `HEALTH_URL=...`). Exit 0 = healthy, 1 = failed, 2 = usage. It prints only status, service, version and time.
+- Run it after every preview or production deploy (the deploy workflow runs it when `PREVIEW_HEALTH_URL` is set) and from an owner-side reminder at least weekly. Add an external free uptime monitor only if it is genuinely free and does not ask for a card.
+- Worker errors are logged as JSON (`request_failed`, `api_not_found`, `worker_fetch`) with tokens, cookies, keys and email addresses redacted by `worker/lib/log.ts`. Logs contain the request path only, never query strings, headers or IP addresses.
+- An owner notification path (for example a Telegram message) is not implemented in Phase 1; do not add a bot token until the owner approves and enters it as a Worker secret.
+
+## 12. Local development and Phase 1 checks
+
+- `npm ci` installs locked dependencies. `npm run verify` runs format check, Biome lint, strict typecheck (`astro check` + worker `tsc`), unit tests, i18n check and the production build.
+- `npm run build && npm run cf:dev` runs the local Worker with static assets at `http://127.0.0.1:8787`.
+- `node scripts/check-health.mjs http://127.0.0.1:8787/api/health` checks the local health endpoint.
+- `npx wrangler deploy --dry-run --outdir .wrangler/dry-run` validates the Worker config and target name without uploading.
+- `bash scripts/test-secret-scan.sh` confirms gitleaks detects a synthetic (non-real) token.
+- Database tests: `bash scripts/db/local-test.sh` runs migrations + pgTAP on the Supabase Postgres 17 container with stubbed `auth.jwt()`/Storage tables (`scripts/db/local-test-bootstrap.sql`). On a machine where `npx supabase start` works, use `npx supabase start` then `npx supabase test db` instead. Full `supabase start` failed on this machine under Kiri 0.3.3 (`docs/UNVERIFIED.md`).
+- Never point `scripts/db/local-test.sh` or `scripts/restore-db.sh` at production or at the Singapore project without owner approval.

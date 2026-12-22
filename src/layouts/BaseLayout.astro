@@ -1,0 +1,69 @@
+---
+import { getSiteUrl, HTML_LANG, LOCALES } from '../config/site';
+import { languageName, localePath, type Locale, type UiKey, translate } from '../i18n';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+  titleKey: UiKey;
+  descriptionKey: UiKey;
+  path?: string;
+  noindex?: boolean;
+}
+
+const { locale, titleKey, descriptionKey, path = '/', noindex = false } = Astro.props;
+const siteUrl = getSiteUrl();
+const canonical = `${siteUrl}${localePath(locale, path)}`;
+const alternates = LOCALES.map((loc) => ({
+  lang: HTML_LANG[loc],
+  href: `${siteUrl}${localePath(loc, path)}`,
+}));
+const xDefault = `${siteUrl}${localePath('en', path)}`;
+const title = translate(locale, titleKey);
+const description = translate(locale, descriptionKey);
+---
+
+<!doctype html>
+<html lang={HTML_LANG[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    {alternates.map((alt) => <link rel="alternate" hreflang={alt.lang} href={alt.href} />)}
+    <link rel="alternate" hreflang="x-default" href={xDefault} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{translate(locale, 'skip.link')}</a>
+    <header class="site-header">
+      <a class="brand" href={localePath(locale)} aria-label={translate(locale, 'brand.home')}>
+        Koko Traveling
+      </a>
+      <nav aria-label={translate(locale, 'nav.language')}>
+        <ul class="lang-list">
+          {
+            LOCALES.map((loc) => (
+              <li>
+                <a
+                  href={localePath(loc, path)}
+                  hreflang={HTML_LANG[loc]}
+                  lang={HTML_LANG[loc]}
+                  aria-current={loc === locale ? 'true' : undefined}
+                >
+                  {languageName(loc)}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <p>{translate(locale, 'footer.note')}</p>
+      <p>{translate(locale, 'footer.rights')}</p>
+    </footer>
+  </body>
+</html>

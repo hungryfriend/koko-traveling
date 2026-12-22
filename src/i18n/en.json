@@ -1,0 +1,23 @@
+{
+  "meta.title": "Koko Traveling — Bali and Indonesia events",
+  "meta.description": "Koko Traveling lists current and upcoming events in Bali and across Indonesia, with dates, venues and official sources.",
+  "skip.link": "Skip to main content",
+  "brand.home": "Koko Traveling home",
+  "nav.language": "Language",
+  "lang.en": "English",
+  "lang.zh": "简体中文",
+  "lang.switch.en": "Read in English",
+  "lang.switch.zh": "Read in Simplified Chinese",
+  "root.prompt": "Choose a language:",
+  "home.heading": "Bali, happening now.",
+  "home.intro": "Koko Traveling is an event-first guide to Bali and Indonesia. This early version sets up the site foundation; event listings, calendar and agenda arrive in the next phase.",
+  "home.status.heading": "Current stage",
+  "home.status.body": "Phase 1 foundation: English and Simplified Chinese pages, security headers and a health endpoint.",
+  "events.heading": "Events",
+  "events.empty": "No events are published yet. Verified event listings will appear here once the event platform is ready.",
+  "footer.note": "Event dates, venues and prices must always be confirmed with the official organizer.",
+  "footer.rights": "Koko Traveling",
+  "notfound.heading": "Page not found",
+  "notfound.body": "This address does not exist. Use the link below to return to the homepage.",
+  "notfound.link": "Go to the English homepage"
+}

@@ -1,0 +1,23 @@
+{
+  "meta.title": "Koko Traveling — 巴厘岛与印度尼西亚活动",
+  "meta.description": "Koko Traveling 汇集巴厘岛及印度尼西亚各地当前与即将举行的活动，并标注日期、地点与官方来源。",
+  "skip.link": "跳到主要内容",
+  "brand.home": "Koko Traveling 首页",
+  "nav.language": "语言",
+  "lang.en": "English",
+  "lang.zh": "简体中文",
+  "lang.switch.en": "阅读英文版",
+  "lang.switch.zh": "阅读简体中文版",
+  "root.prompt": "选择语言：",
+  "home.heading": "巴厘岛，正在发生。",
+  "home.intro": "Koko Traveling 是以活动为先的巴厘岛与印度尼西亚指南。当前版本搭建网站基础；活动列表、日历与日程将在下一阶段上线。",
+  "home.status.heading": "当前阶段",
+  "home.status.body": "第一阶段基础：英文与简体中文页面、安全响应头和健康检查接口。",
+  "events.heading": "活动",
+  "events.empty": "目前还没有发布活动。活动平台完成后，经核实的活动将显示在这里。",
+  "footer.note": "活动日期、地点与价格请始终以官方主办方为准。",
+  "footer.rights": "Koko Traveling",
+  "notfound.heading": "页面不存在",
+  "notfound.body": "该地址不存在。请使用下面的链接返回首页。",
+  "notfound.link": "前往英文首页"
+}

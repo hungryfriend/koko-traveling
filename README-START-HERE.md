@@ -51,3 +51,13 @@ All event names, dates, venues and prices displayed in the generated references 
 The owner has chosen to defer the screenshot-based inspection of the existing Cloudflare Worker and proceed to Phase 1. Start `phase/1-scaffold` using `docs/PHASE-1-EXECUTION-HANDOFF.md`. The private repository `hungryfriend/koko-traveling` already exists and is the source of truth; do not create another repository. Inspect its current contents and working tree before editing. Preserve Freebuff-generated work unless it is demonstrably obsolete and the reason is documented.
 
 This deferral authorizes scaffold/local testing only. Do **not** overwrite or deploy to the existing `koko` Worker. The first remote deployment must use a separate preview Worker named `koko-v2-preview`. Complete the deferred Worker inspection and remaining Phase 0 account/free-tier checks before production deployment. Never include secrets in Git, prompts, screenshots or chat.
+
+## Phase 1 local quickstart (22 December 2026)
+
+- `npm ci` — install locked dependencies.
+- `npm run verify` — format check, Biome lint, strict typecheck, unit tests, i18n check, Astro static build.
+- `npm run build && npm run cf:dev` — local Worker at `http://127.0.0.1:8787` (`/en/`, `/zh/`, `/api/health`).
+- `npx wrangler deploy --dry-run --outdir .wrangler/dry-run` — validate Worker config without uploading.
+- `bash scripts/db/local-test.sh` — migrations + pgTAP RLS/grant tests on the Supabase Postgres 17 container.
+- Backup/restore, preview deploy and owner setup: `docs/DEPLOYMENT.md`, `docs/runbook.md`, `docs/OWNER-GUIDE.md`.
+- Never commit `.dev.vars`, `.env*`, tokens or backup files.

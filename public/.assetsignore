@@ -1,0 +1,9 @@
+# Keep local/sensitive files out of the deployed static assets if they ever
+# appear in dist/. `_headers` is parsed by Cloudflare, not served.
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.map
+.DS_Store
+Thumbs.db

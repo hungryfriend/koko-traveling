@@ -1,0 +1,82 @@
+name: Deploy preview Worker
+
+# Manual, preview-only deployment. Production Worker `koko` is never targeted
+# from this workflow: wrangler.jsonc pins the name `koko-v2-preview`.
+# Required GitHub configuration (see docs/DEPLOYMENT.md):
+#   - Environment `preview` with required reviewers (owner approval)
+#   - Secrets CLOUDFLARE_API_TOKEN (narrow Workers Scripts:Edit token) and
+#     CLOUDFLARE_ACCOUNT_ID
+#   - Optional environment variable PREVIEW_HEALTH_URL for the post-deploy check
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type deploy-preview to deploy the koko-v2-preview Worker"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-preview
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate before deploy
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    name: Deploy koko-v2-preview
+    needs: validate
+    if: >-
+      github.ref == 'refs/heads/main' || github.ref == 'refs/heads/phase/1-scaffold'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: preview
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+          cache: npm
+
+      - name: Require explicit confirmation and credentials
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          if [ "$CONFIRM" != "deploy-preview" ]; then
+            echo "Deployment cancelled: confirm input must be deploy-preview" >&2
+            exit 1
+          fi
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "Missing CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID secrets" >&2
+            exit 1
+          fi
+
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build
+        run: npm run build
+
+      - name: Verify target is koko-v2-preview (never koko)
+        run: |
+          node -e "const fs=require('fs');const raw=fs.readFileSync('wrangler.jsonc','utf8').replace(/^\s*\/\/.*$/gm,'');const c=JSON.parse(raw);if(c.name!=='koko-v2-preview'){console.error('Refusing deploy: wrangler name is '+c.name);process.exit(1)}console.log('Target Worker: '+c.name)"
+
+      - name: Deploy preview Worker
+        run: npx wrangler deploy --config wrangler.jsonc
+
+      - name: Health check
+        if: ${{ vars.PREVIEW_HEALTH_URL != '' }}
+        run: node scripts/check-health.mjs "${{ vars.PREVIEW_HEALTH_URL }}"

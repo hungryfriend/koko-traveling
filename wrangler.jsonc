@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Worker name is intentionally the preview Worker. Production (`koko`) is
+  // never targeted by this repository until the deferred Phase 0 inspection
+  // and explicit owner approval (docs/DEPLOYMENT.md).
+  "name": "koko-v2-preview",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-22",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only API routes invoke Worker code first. Static assets stay on the
+    // asset-only path and do not consume Worker request quota.
+    "run_worker_first": ["/api/*"]
+  }
+}
