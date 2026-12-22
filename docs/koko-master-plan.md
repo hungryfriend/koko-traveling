@@ -110,7 +110,7 @@ File names may change if the implementation is clearer, but the responsibilities
 
 ### Task 0.2 — inspect the existing Cloudflare Worker
 
-- [x] Owner opens Cloudflare dashboard or runs Wrangler locally. (22 Dec 2026: `koko` confirmed as a Worker; account on the Free plan. Bindings, routes, Cron and compatibility date still to record.)
+- [ ] Owner opens Cloudflare dashboard or runs Wrangler locally.
 - [ ] Record account label, Worker name, `workers.dev` hostname, asset binding status, route names, `wrangler` config location, compatibility date, Cron Trigger existence and deployment mechanism. Do not copy secret values.
 - [ ] Inspect deployment history and decide whether this Worker can safely become the Koko V2 host or a new Worker is required.
 - [ ] Confirm rollback/export method before a deployment action.

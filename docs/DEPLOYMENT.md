@@ -12,11 +12,7 @@ Use current official Astro/Cloudflare documentation. A static Astro build does n
 
 ## Existing Worker inspection is mandatory
 
-The owner supplied `https://koko.yoursmileistheremedy.workers.dev/`. It returned `Hello World!` during review, but that does not show which account settings, bindings, scripts, routes or build method are configured.
-
-**Confirmed 22 December 2026:** the owner checked the Cloudflare dashboard. `koko` is a **Worker** in Workers & Pages. The account is on the **Free** plan. No separate Pages project was found or is needed. Keep the V2 plan: Astro static output served by Workers Static Assets, a small Worker for `/api/*` and Cron, deployed with `wrangler deploy`. Do not create a Pages project.
-
-In Phase 0, inspect in the Cloudflare dashboard/CLI without exposing secrets:
+The owner supplied `https://koko.yoursmileistheremedy.workers.dev/`. It returned `Hello World!` during review, but that does not show which account settings, bindings, scripts, routes or build method are configured. In Phase 0, inspect in the Cloudflare dashboard/CLI without exposing secrets:
 
 - Cloudflare account and Worker name.
 - `workers.dev` subdomain and route settings.

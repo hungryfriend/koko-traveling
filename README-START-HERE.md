@@ -46,6 +46,8 @@ The owner selected a combination of desktop visual/layout references plus a dedi
 
 All event names, dates, venues and prices displayed in the generated references are illustrative, not verified facts. The older SVG/PNG wireframes under `mockups/archive/v2-low-fidelity-wireframe/` are retired and must not be used as visual guidance.
 
-## First action
+## First action — owner-approved Phase 1 start (22 December 2026)
 
-Start Phase 0, Task 0.1 in `docs/koko-master-plan.md`. First inspect the Cloudflare account's existing Worker and deployment configuration without exposing secrets. Do not assume the current `workers.dev` endpoint is already configured for Static Assets. No application code should be built until the Phase 0 specification gate is accepted.
+The owner has chosen to defer the screenshot-based inspection of the existing Cloudflare Worker and proceed to Phase 1. Start `phase/1-scaffold` using `docs/PHASE-1-EXECUTION-HANDOFF.md`. The private repository `hungryfriend/koko-traveling` already exists and is the source of truth; do not create another repository. Inspect its current contents and working tree before editing. Preserve Freebuff-generated work unless it is demonstrably obsolete and the reason is documented.
+
+This deferral authorizes scaffold/local testing only. Do **not** overwrite or deploy to the existing `koko` Worker. The first remote deployment must use a separate preview Worker named `koko-v2-preview`. Complete the deferred Worker inspection and remaining Phase 0 account/free-tier checks before production deployment. Never include secrets in Git, prompts, screenshots or chat.
