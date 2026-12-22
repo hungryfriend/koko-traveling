@@ -1,8 +1,8 @@
-# Koko Traveling — product and interaction design (V2)
+# Koko Traveling — product and interaction design (V2.2)
 
 **Approved direction:** 21 December 2026.  
 **Product:** Event discovery for Bali and Indonesia, with editorial travel content and a future services/price catalogue.  
-**Visual system:** Island Field Journal — Dark Edition (`docs/DESIGN.md`). Use the dark theme reference for surface/material styling and the first concept reference for homepage content composition.
+**Visual system:** Island Field Journal — Dark Edition (`docs/DESIGN.md`). Use the dark theme reference for surface/material styling, the first concept reference for desktop homepage content composition, and `03-mobile-layout-reference.png` plus `docs/MOBILE-DESIGN.md` for phone layouts and behavior.
 
 ## 1. Product promise
 
@@ -92,6 +92,10 @@ Keep the original ambition for a cinematic motion-graphic hero, but make it opti
 
 The event section must appear before stories and videos. Use real database counts only; omit counters when they add no value.
 
+### 4.4 Mobile homepage composition
+
+Follow `docs/MOBILE-DESIGN.md` and `mockups/v2-selected-design/03-mobile-layout-reference.png`. On phones, stack the hero headline and CTA, featured event, category chips, and “Up next” agenda. The date rail becomes a horizontal date selector. Do not compress the desktop right-hand feature panel beside the headline. The first viewport should reveal useful event information without requiring the visitor to play an intro or scroll through a decorative animation.
+
 ## 5. Event finder and calendar
 
 Events are the most important feature. This section receives the most product and testing effort.
@@ -148,6 +152,10 @@ Separate editorial publication state from real-world event status:
 
 Only published, non-sample events appear publicly. A scheduled event whose end time has passed is removed from upcoming lists and moves to the archive; do not automatically label it cancelled or completed unless the rule is clear. The owner must re-check events with stale sources. Admin dashboard should show events whose `last_verified_at` is older than a configurable threshold (default 7 days for near-term events, 30 days for future events; owner may adjust). Do not automatically mark them verified.
 
+### 5.7 Mobile event discovery behavior
+
+On phones, Agenda is the default. Keep date range, a compact date strip, filters and chronological event cards in one readable column. The Calendar switch remains available; a selected date reveals its events below the month grid, not in a narrow side panel. Filter sheets must preserve state, focus and scroll position. Event Detail uses the order in `docs/MOBILE-DESIGN.md`, with official-source actions and verification freshness visible without scrolling through decorative content.
+
 ## 6. Stories and videos
 
 Stories add local context, guides, interviews and explainers. Keep them editorial and sourced. Videos are link-first: show thumbnail and source attribution; load an external embed only after the visitor deliberately opens/plays it. Do not autoplay audio or video. No continuous marquee is required. Use static horizontal swipe on phone.
@@ -185,7 +193,7 @@ Use neo-skeuomorphic depth to clarify physical interaction (raised/pressed/selec
 
 ## 10. Navigation and contact
 
-Use a conventional accessible primary navigation with Events first. On mobile, a compact menu button opens a sheet/panel with visible labels. Contact channels can include WhatsApp, WeChat, LINE and Telegram when the owner has supplied verified IDs. Provide plain text links and a WeChat ID/QR fallback. Do not assume any channel works in mainland China; label this best-effort and keep the website usable without them.
+Use a conventional accessible primary navigation with Events first. On mobile, use the labelled bottom navigation described in `docs/MOBILE-DESIGN.md` plus a compact menu button that opens an accessible full-height panel/sheet with visible navigation labels. The bottom bar must respect device safe areas and reserve page space so it never overlays the last content. Contact channels can include WhatsApp, WeChat, LINE and Telegram when the owner has supplied verified IDs. Provide plain text links and a WeChat ID/QR fallback. Do not assume any channel works in mainland China; label this best-effort and keep the website usable without them.
 
 ## 11. Privacy and analytics
 

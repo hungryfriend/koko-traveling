@@ -108,20 +108,10 @@ File names may change if the implementation is clearer, but the responsibilities
 - [ ] Test missing-file and malformed-status failures.
 - [ ] Ensure only one active definition exists for each decision.
 
-### Task 0.2 — inspect the existing Cloudflare endpoint
+### Task 0.2 — inspect the existing Cloudflare Worker
 
-- [x] Owner opens Cloudflare dashboard or runs Wrangler locally. Read-only inspection only: do not run `wrangler deploy`, `wrangler pages deploy` or any dashboard edit in Phase 0. (21 Dec 2026: owner found an entry named `koko` under Workers & Pages. Product type, bindings and Cron are still to be confirmed.)
-- [ ] **Confirm the endpoint type: Worker or Pages.** The owner calls it a "Cloudflare page", but the URL is `https://koko.yoursmileistheremedy.workers.dev/`. Do not assume the type; verify with the checks below and record the answer.
-  - Hostname clue: Cloudflare assigns `*.workers.dev` only to Workers (`<worker-name>.<account-subdomain>.workers.dev`). Pages projects get `<project-name>.pages.dev`. So this URL points to a Worker named `koko` in the account subdomain `yoursmileistheremedy`. This is a clue only; confirm it.
-  - Dashboard: open **Workers & Pages**. A Worker named `koko` appears as a Worker (with Deployments/Versions, Settings → Bindings, Triggers/Cron, Observability). If instead there is a Pages project, it appears with Build settings, Functions and a `*.pages.dev` domain; record its name and whether it has any custom route that answers on the `workers.dev` host.
-  - Owner memory: ask whether the project was created with **Create Worker** (hello-world template) or via **Pages** (direct upload or Git integration). The "Hello World!" response is the default Worker template, which supports the Worker answer.
-  - Read-only CLI (owner logged in with `npx wrangler login`; commands only read account data): `npx wrangler whoami` (account and email — never print tokens), `npx wrangler deployments list --name koko` and `npx wrangler versions list --name koko` for a Worker; `npx wrangler pages project list` and `npx wrangler pages deployment list --project-name <name>` for Pages. A command that succeeds for one product and reports the name as not found for the other confirms the type.
-  - Record the evidence (which check, result, date) in `STATUS.md` and `docs/UNVERIFIED.md`. Never paste tokens, account secrets or full `whoami` output that contains credentials.
-- [ ] **What the answer changes for the V2 deploy plan:**
-  - If it is a **Worker** (expected): keep the V2 target — Workers Static Assets plus a small Worker API/Cron, built by Astro and deployed with `wrangler deploy` from GitHub Actions. In Phase 1 the Worker gains an `ASSETS` binding and `/api/*` routes; the existing `Hello World!` script is replaced only after owner approval and a recorded rollback. No Pages project or Pages Functions are used.
-  - If it is a **Pages** project: the V2 plan does not target Pages. Cloudflare currently recommends Workers with Static Assets for new static and full-stack projects. Default choice: create a separate Worker with Static Assets for Koko and keep the Pages project untouched as a rollback until the owner approves cutover. Switching V2 to Pages (static upload plus Pages Functions for the API) is an option only if the owner explicitly changes the deployment decision and `docs/DEPLOYMENT.md` is updated. Do not mix both models.
-  - If both exist (a Pages project and a Worker): record which one owns the `workers.dev` hostname; that one is the current public endpoint.
-- [ ] Record account label, Worker or Pages name, hostname, asset binding status, route names, `wrangler` config location, compatibility date, Cron Trigger existence and deployment mechanism. Do not copy secret values.
+- [x] Owner opens Cloudflare dashboard or runs Wrangler locally. (22 Dec 2026: `koko` confirmed as a Worker; account on the Free plan. Bindings, routes, Cron and compatibility date still to record.)
+- [ ] Record account label, Worker name, `workers.dev` hostname, asset binding status, route names, `wrangler` config location, compatibility date, Cron Trigger existence and deployment mechanism. Do not copy secret values.
 - [ ] Inspect deployment history and decide whether this Worker can safely become the Koko V2 host or a new Worker is required.
 - [ ] Confirm rollback/export method before a deployment action.
 
@@ -219,13 +209,14 @@ File names may change if the implementation is clearer, but the responsibilities
 - [ ] Calendar date tile, selected-day panel, agenda item, empty state and filter controls.
 - [ ] Components must remain understandable with CSS animation disabled.
 
-### Task 2.3 — `/styleguide` and SVG/asset references
+### Task 2.3 — `/styleguide` and design references
 
 - [ ] Build `/styleguide` with materials, tokens, type, controls, event cards and calendar states in both launch languages.
-- [ ] Use `mockups/v2-selected-design/02-dark-visual-theme-reference.png` for visual skin and `01-content-layout-reference.png` for homepage content composition only. Do not use `mockups/archive/v2-low-fidelity-wireframe/` as a design reference.
-- [ ] Capture 360, 390, 820, 1024, 1280 and 1920 px screenshots.
+- [ ] Use `mockups/v2-selected-design/02-dark-visual-theme-reference.png` for visual skin, `01-content-layout-reference.png` for desktop homepage content composition only, and `03-mobile-layout-reference.png` for phone screen composition. Follow `docs/MOBILE-DESIGN.md` for actual mobile behavior. Do not use `mockups/archive/v2-low-fidelity-wireframe/` as a design reference.
+- [ ] Implement mobile header/bottom navigation, Home, Events/Agenda, Calendar, Event Detail and Menu responsive variants.
+- [ ] Capture 360, 390, 430, 820, 1024, 1280 and 1920 px screenshots; include phone landscape 844×390.
 
-**Phase 2 gate:** styleguide passes contrast and responsive checks; owner approves the Island Field Journal — Dark Edition direction before page construction continues.
+**Phase 2 gate:** styleguide passes contrast and responsive checks; owner approves desktop and mobile screenshots for the Island Field Journal — Dark Edition direction before page construction continues.
 
 ---
 
@@ -261,7 +252,8 @@ File names may change if the implementation is clearer, but the responsibilities
 - [ ] Calendar month grid Monday-first; count markers only where events overlap the local day.
 - [ ] Agenda view; default on phone. Calendar view accessible via an explicit switch.
 - [ ] Date selection, filters and month navigation update URL query parameters for shareable filtered views.
-- [ ] Desktop/tablet may show selected-day panel beside calendar; phone shows events below the compact calendar or in an accessible sheet.
+- [ ] Desktop/tablet may show selected-day panel beside calendar; phone shows events below the compact calendar, never in a squeezed side panel.
+- [ ] Mobile date strip, filter sheet, event cards and selected-day result follow `docs/MOBILE-DESIGN.md`; test 360 px width and touch targets.
 - [ ] Test multi-day overlaps, month/year boundary, all-day events, missing end time and timezone conversions.
 
 ### Task 3.5 — owner authentication and admin shell
@@ -349,10 +341,12 @@ File names may change if the implementation is clearer, but the responsibilities
 
 ### Task 5.1 — responsive, i18n and accessibility matrix
 
-- [ ] Every public route and key event/calendar state at 360, 390, 820, 1024, 1280, 1920 and phone landscape 844×390.
+- [ ] Every public route and key event/calendar state at 360, 375, 390, 414, 430, 820, 1024, 1280, 1920 and phone landscape 844×390.
+- [ ] Capture Home, Events/Agenda, Calendar, Event Detail and Menu at 360, 390 and 430 px; compare to `03-mobile-layout-reference.png` and `docs/MOBILE-DESIGN.md`.
 - [ ] Test both launch languages and long Chinese event names.
 - [ ] Keyboard-only; screen reader; focus management; Escape close; labels; contrast; reduced motion.
-- [ ] Event calendar mobile usability and agenda default checked by owner on real phone.
+- [ ] Event calendar mobile usability and Agenda default checked by owner on a real phone.
+- [ ] Bottom navigation safe-area behavior, phone menu/focus handling and non-obscured last-content states checked on a real phone.
 
 ### Task 5.2 — security review
 
