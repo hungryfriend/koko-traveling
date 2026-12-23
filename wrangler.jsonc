@@ -17,5 +17,9 @@
     // Only API routes invoke Worker code first. Static assets stay on the
     // asset-only path and do not consume Worker request quota.
     "run_worker_first": ["/api/*"]
-  }
+  },
+  // Empty previews block so Cloudflare Workers Builds' `wrangler preview`
+  // step on PR/non-main branches does not fail with "missing a previews block".
+  // Previews inherit no bindings, vars or secrets.
+  "previews": {}
 }
