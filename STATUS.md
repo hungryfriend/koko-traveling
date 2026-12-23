@@ -5,7 +5,7 @@ Next: owner completes issue #2 (Phase 0 checks), sets branch protection on `main
 
 | Phase | Branch | State |
 |---|---|---|
-| 0 Specification and environment verification | merged (no branch) | Owner-approved partial deferral: existing Worker deployment inspection postponed. Free-tier inventory and owner MFA checks remain open in issue #2. |
+| 0 Specification and environment verification | merged (no branch) | Read-only inspection of Worker `koko` done 23 Dec 2026 (config and 5-version history recorded in issue #2 and `docs/UNVERIFIED.md`). Remaining checks are tracked in issue #2: owner confirms `koko` as the production target, checks the Git connection in the dashboard, backs up the current source, completes the free-tier inventory and confirms MFA on GitHub, Cloudflare and Supabase. |
 | 1 Scaffold and platform foundation | merged to `main` as `7d6383a` | Implemented and tested locally (22 Dec 2026); PR #1 merged into `main` as `7d6383a` (23 Dec 2026). Preview Worker `koko-v2-preview` deployed 23 Dec 2026 and `/api/health` returned 200. Still open: GitHub `preview` environment secrets for `deploy.yml` and branch protection on `main` (see blockers). |
 | 2 Visual system and components | `phase/2-design-system` (not created) | Not started (23 Dec 2026) |
 | 3 Event platform and owner console | `phase/3-event-platform` | Not started |
@@ -19,7 +19,7 @@ Next: owner completes issue #2 (Phase 0 checks), sets branch protection on `main
 ## Current environment facts
 
 - Repository: private `https://github.com/hungryfriend/koko-traveling`, created by Freebuff. PR #1 (`https://github.com/hungryfriend/koko-traveling/pull/1`) was marked ready and merged into `main` as merge commit `7d6383a` on 23 Dec 2026. Remote and local branches `phase/0-spec-v2` and `phase/1-scaffold` were deleted; only `main` remains. No new repository was created and no existing file was deleted.
-- Existing Cloudflare Worker: `koko` at `https://koko.yoursmileistheremedy.workers.dev/` (Worker on the Free plan, confirmed 22 Dec 2026). **Not touched.** No production deployment was made.
+- Existing Cloudflare Worker: `koko` at `https://koko.yoursmileistheremedy.workers.dev/` (Worker on the Free plan, confirmed 22 Dec 2026). **Not touched.** No production deployment was made. Read-only inspection done 23 Dec 2026 (Wrangler OAuth and API `GET` only): 2 plain-text bindings (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`), no routes or Cron Triggers, live version 5 `367071fc`, rollback target version 4 `652ac6cd`; source not exported and Git connection unknown. Findings: issue #2 comment `7977765889` and `docs/UNVERIFIED.md`.
 - Preview target: separate Worker `koko-v2-preview` (`wrangler.jsonc` pins this name), deployed 23 Dec 2026 at `https://koko-v2-preview.yoursmileistheremedy.workers.dev` (version ID `a61f49c7-69ea-40d4-9d22-1ca74a46da02`). The deploy used `npx wrangler deploy` from the local `main` tree under the owner's Wrangler OAuth session, not `deploy.yml`.
 - Supabase: new empty Free project in Singapore (`ap-southeast-1`). No migrations were applied to it. No owner UUID, no Storage bucket objects and no policy changes were made remotely.
 - Build machine: Windows + Git Bash; Node v26.15.0, npm 12.2.3, git 2.56.1. Project tools: Astro 7.5.3, TypeScript 6.0.3, Wrangler 4.176.2, Biome 2.6.11, Vitest 5.1.2, Supabase CLI 3.7.0 (via `npx`), gitleaks v8.30.1 (Docker).
@@ -49,7 +49,7 @@ Next: owner completes issue #2 (Phase 0 checks), sets branch protection on `main
 - **Full `supabase test db` on this machine (environment):** `npx supabase start` failed under Kiri; CI and local tests use the Supabase Postgres 17 image with documented stubs. Re-run `supabase test db` on a machine with a working Docker stack when convenient.
 - **Owner notification path (Task 1.6, deferred):** redacted Worker logging and `scripts/check-health.mjs` exist; no Telegram/other notification is wired because no token is configured or approved.
 - **Hosted Storage restore:** scripts are tested against a local Storage API test double only; repeat against a scratch Supabase project once the owner applies the Storage migration.
-- **Phase 0 remaining:** deferred Worker configuration/history inspection, free-tier account inventory, owner MFA confirmation on GitHub, Cloudflare and Supabase. Tracked in issue #2: `https://github.com/hungryfriend/koko-traveling/issues/2`. Complete before any production deploy.
+- **Phase 0 remaining:** the read-only Worker `koko` inspection (config and history) is done. Open items in issue #2 (`https://github.com/hungryfriend/koko-traveling/issues/2`): owner confirms `koko` as the production target, checks the Git connection (Workers Builds) in the dashboard, backs up the current source before any overwrite, completes the free-tier account inventory and confirms MFA on GitHub, Cloudflare and Supabase. Complete before any production deploy.
 
 ## Phase gates
 
