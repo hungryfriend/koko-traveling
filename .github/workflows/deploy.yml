@@ -71,8 +71,7 @@ jobs:
         run: npm run build
 
       - name: Verify target is koko-v2-preview (never koko)
-        run: |
-          node -e "const fs=require('fs');const raw=fs.readFileSync('wrangler.jsonc','utf8').replace(/^\s*\/\/.*$/gm,'');const c=JSON.parse(raw);if(c.name!=='koko-v2-preview'){console.error('Refusing deploy: wrangler name is '+c.name);process.exit(1)}console.log('Target Worker: '+c.name)"
+        run: node scripts/check-worker-name.mjs
 
       - name: Deploy preview Worker
         run: npx wrangler deploy --config wrangler.jsonc

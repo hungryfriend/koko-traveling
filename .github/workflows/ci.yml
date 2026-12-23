@@ -51,6 +51,9 @@ jobs:
       - name: Docs check
         run: npm run check:docs
 
+      - name: Worker name check (must be koko-v2-preview)
+        run: npm run check:worker-name
+
       - name: Production build (Astro static)
         run: npm run build
 
