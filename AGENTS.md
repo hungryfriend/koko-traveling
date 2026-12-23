@@ -9,7 +9,7 @@ English is primary (`/en/`). Simplified Chinese (`/zh/`, `zh-Hans`) launches wit
 ## Start every session
 
 1. Read this file, `STATUS.md`, `docs/DECISIONS.md`, `docs/UNVERIFIED.md` and the handoff rules in `docs/PHASE-PROMPTS.md`.
-   Also read and apply the project skill `.agents/skills/ponytail/SKILL.md` (lazy senior dev mode, default level `full`; source `DietrichGebert/ponytail`, commit `c018488`, MIT). It asks for the smallest complete change and a final reply that names what was skipped or not checked. Project rules above still win where they differ.
+   Also read and apply the project skill `.agents/skills/ponytail/SKILL.md` (lazy senior dev mode, default level `full`; source `DietrichGebert/ponytail`, commit `c018488`, MIT). It asks for the smallest complete change and a final reply that names what was skipped or not checked. Project rules above still win where they differ. Ponytail is also installed as a Freebuff account skill for all projects; the project copy stays the source of truth for koko.
 2. Read only the global constraints and current phase of `docs/koko-master-plan.md`.
 3. Read only the detailed design/data/security/deployment sections needed for the assigned task. For any public-page or responsive work, read `docs/DESIGN.md`, `docs/koko-design.md` and `docs/MOBILE-DESIGN.md`; use the selected mobile reference image for mobile composition.
 4. Check the repository state, branch and lockfile. Run install/test commands only when their files exist. **Do not run `npm ci` in the documentation-only stage before `package-lock.json` exists.**
