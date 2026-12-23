@@ -5,7 +5,7 @@ Next: owner completes issue #2 (Phase 0 checks), sets branch protection on `main
 
 | Phase | Branch | State |
 |---|---|---|
-| 0 Specification and environment verification | merged (no branch) | Read-only inspection of Worker `koko` done 23 Dec 2026 (config and 5-version history recorded in issue #2 and `docs/UNVERIFIED.md`). Remaining checks are tracked in issue #2: owner confirms `koko` as the production target, checks the Git connection in the dashboard, backs up the current source, completes the free-tier inventory and confirms MFA on GitHub, Cloudflare and Supabase. |
+| 0 Specification and environment verification | merged (no branch) | Task 0.1 done 23 Dec 2026 (`scripts/check-docs.mjs`, `tests/unit/check-docs.test.ts`; runs in `npm run verify` and CI). Read-only inspection of Worker `koko` done 23 Dec 2026 (config and 5-version history recorded in issue #2 and `docs/UNVERIFIED.md`). Remaining checks are tracked in issue #2: owner confirms `koko` as the production target, checks the Git connection in the dashboard, backs up the current source, completes the free-tier inventory and confirms MFA on GitHub, Cloudflare and Supabase. |
 | 1 Scaffold and platform foundation | merged to `main` as `7d6383a` | Implemented and tested locally (22 Dec 2026); PR #1 merged into `main` as `7d6383a` (23 Dec 2026). Preview Worker `koko-v2-preview` deployed 23 Dec 2026 and `/api/health` returned 200. Still open: GitHub `preview` environment secrets for `deploy.yml` and branch protection on `main` (see blockers). |
 | 2 Visual system and components | `phase/2-design-system` (not created) | Not started (23 Dec 2026) |
 | 3 Event platform and owner console | `phase/3-event-platform` | Not started |
@@ -49,7 +49,7 @@ Next: owner completes issue #2 (Phase 0 checks), sets branch protection on `main
 - **Full `supabase test db` on this machine (environment):** `npx supabase start` failed under Kiri; CI and local tests use the Supabase Postgres 17 image with documented stubs. Re-run `supabase test db` on a machine with a working Docker stack when convenient.
 - **Owner notification path (Task 1.6, deferred):** redacted Worker logging and `scripts/check-health.mjs` exist; no Telegram/other notification is wired because no token is configured or approved.
 - **Hosted Storage restore:** scripts are tested against a local Storage API test double only; repeat against a scratch Supabase project once the owner applies the Storage migration.
-- **Phase 0 remaining:** the read-only Worker `koko` inspection (config and history) is done. Open items in issue #2 (`https://github.com/hungryfriend/koko-traveling/issues/2`): owner confirms `koko` as the production target, checks the Git connection (Workers Builds) in the dashboard, backs up the current source before any overwrite, completes the free-tier account inventory and confirms MFA on GitHub, Cloudflare and Supabase. Complete before any production deploy.
+- **Phase 0 remaining:** Task 0.1 (`scripts/check-docs.mjs`) is done and runs on every check. The read-only Worker `koko` inspection (config and history) is done. Open items in issue #2 (`https://github.com/hungryfriend/koko-traveling/issues/2`): owner confirms `koko` as the production target, checks the Git connection (Workers Builds) in the dashboard, backs up the current source before any overwrite, completes the free-tier account inventory and confirms MFA on GitHub, Cloudflare and Supabase. Complete before any production deploy.
 
 ## Phase gates
 

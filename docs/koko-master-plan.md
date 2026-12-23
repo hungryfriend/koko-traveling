@@ -104,9 +104,9 @@ File names may change if the implementation is clearer, but the responsibilities
 
 ### Task 0.1 — validate the V2 document set
 
-- [ ] Create `scripts/check-docs.mjs` that verifies active specification files exist, `STATUS.md` has phase/task/branch/next, and archive documents are not referenced as current instructions.
-- [ ] Test missing-file and malformed-status failures.
-- [ ] Ensure only one active definition exists for each decision.
+- [x] Create `scripts/check-docs.mjs` that verifies active specification files exist, `STATUS.md` has phase/task/branch/next, and archive documents are not referenced as current instructions. (23 Dec 2026: `scripts/check-docs.mjs`, run by `npm run check:docs`, `npm run verify` and CI.)
+- [x] Test missing-file and malformed-status failures. (23 Dec 2026: `tests/unit/check-docs.test.ts`.)
+- [x] Ensure only one active definition exists for each decision. (23 Dec 2026: `docs/DECISIONS.md` is the single decision record; a quick review found no duplicate active decision list.)
 
 ### Task 0.2 — inspect the existing Cloudflare Worker
 

@@ -48,6 +48,9 @@ jobs:
       - name: i18n check
         run: npm run check:i18n
 
+      - name: Docs check
+        run: npm run check:docs
+
       - name: Production build (Astro static)
         run: npm run build
 
