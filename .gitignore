@@ -15,6 +15,10 @@ coverage/
 *.local
 .dev.vars
 .dev.vars.*
+# dispatch drill token file
+github-token.txt
+# supabase dry-run pooler url
+supabase-pooler.txt
 !.dev.vars.example
 
 # Local backup output (never commit backups)
