@@ -1,0 +1,47 @@
+{
+  "name": "koko-traveling",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Koko Traveling V2.2 — event-first Bali/Indonesia discovery website (Phase 1 scaffold).",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "lint": "biome lint .",
+    "typecheck": "astro check && tsc --noEmit -p tsconfig.worker.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "test:db": "bash scripts/db/local-test.sh",
+    "check:health": "node scripts/check-health.mjs",
+    "cf:dev": "wrangler dev",
+    "cf:dry-run": "wrangler deploy --dry-run --outdir .wrangler/dry-run",
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run check:i18n && npm run build"
+  },
+  "dependencies": {
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@biomejs/biome": "^2.6.11",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^6.0.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261217.1": true
+  },
+  "overrides": {
+    "css-what": "^8.1.0",
+    "css-select": "^7.0.0"
+  }
+}

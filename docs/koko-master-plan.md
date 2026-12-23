@@ -139,52 +139,52 @@ File names may change if the implementation is clearer, but the responsibilities
 
 ### Task 1.1 — repository, quality gates and CI
 
-- [ ] Create lockfile, TypeScript strict settings, Biome/lint, typecheck, unit-test and build scripts.
-- [ ] Add Gitleaks, OSV Scanner and a static-analysis tool to CI.
-- [ ] Configure branch protection/pull request checks where available on the free plan; verify actual private-repo features.
-- [ ] Test that a fake secret is caught by the scanner without committing an actual credential.
+- [x] Create lockfile, TypeScript strict settings, Biome/lint, typecheck, unit-test and build scripts. (22 Dec 2026: `package-lock.json`, strict Astro + worker tsconfig, Biome 2.6.11, Vitest 5.1.2, `npm run verify`.)
+- [x] Add Gitleaks, OSV Scanner and a static-analysis tool to CI. (gitleaks v8.30.1 container, OSV Scanner action v2.8.0, Biome lint; `.github/workflows/ci.yml`. First Actions run not yet observed.)
+- [ ] Configure branch protection/pull request checks where available on the free plan; verify actual private-repo features. (Owner action in GitHub repository settings; not changed by the agent.)
+- [x] Test that a fake secret is caught by the scanner without committing an actual credential. (`scripts/test-secret-scan.sh`: gitleaks detected the synthetic token; repo scan found no leaks.)
 
 ### Task 1.2 — Astro static app and i18n foundation
 
-- [ ] Create static Astro project with TypeScript and only the minimum React integration.
-- [ ] Set `output: 'static'` unless a specific, documented route requires SSR.
-- [ ] Create `/en/` and `/zh/` route skeletons, shared dictionaries, hreflang, canonical and language-switch behavior.
-- [ ] `/` should resolve to English in a way that preserves a plain link/fallback when JavaScript is disabled.
-- [ ] Add `scripts/check-i18n.mjs`: fail if a public UI key exists in English but has no Chinese value or an explicit fallback rule.
+- [x] Create static Astro project with TypeScript and only the minimum React integration. (Astro 7.5.3, TypeScript 6.0.3 strict; no React integration added because Phase 1 has no interactive island.)
+- [x] Set `output: 'static'` unless a specific, documented route requires SSR. (`output: 'static'`, no adapter, `build.inlineStylesheets: 'never'`.)
+- [x] Create `/en/` and `/zh/` route skeletons, shared dictionaries, hreflang, canonical and language-switch behavior. (`src/pages/en/`, `src/pages/zh/`, `src/i18n/{en,zh}.json`, hreflang en/zh-Hans/x-default, canonical, language links.)
+- [x] `/` should resolve to English in a way that preserves a plain link/fallback when JavaScript is disabled. (Static `index.html` meta refresh plus plain `<a>` links; no JavaScript.)
+- [x] Add `scripts/check-i18n.mjs`: fail if a public UI key exists in English but has no Chinese value or an explicit fallback rule. (21 keys; tests cover missing, empty, invalid fallback and unknown key.)
 
 ### Task 1.3 — Worker Static Assets and safe preview deploy
 
-- [ ] Create `wrangler.jsonc` using the current official static assets binding syntax and a small Worker entrypoint.
-- [ ] Serve Astro `dist/` through the `ASSETS` binding and route only `/api/*` to Worker handlers.
-- [ ] Add `/api/health` with no secrets or account details.
-- [ ] Add security headers/CSP based on actual built output, not a copied permissive template.
-- [ ] Deploy to a separate preview Worker or preview environment; do not overwrite the owner's existing endpoint without explicit confirmation.
-- [ ] Verify a static request does not invoke Worker code unnecessarily.
+- [x] Create `wrangler.jsonc` using the current official static assets binding syntax and a small Worker entrypoint. (`name: koko-v2-preview`, `main: worker/index.ts`, `compatibility_date: 2026-12-22`, `assets.directory: ./dist`, `assets.binding: ASSETS`, `run_worker_first: ["/api/*"]`, `not_found_handling: "404-page"`; `wrangler deploy --dry-run` passed.)
+- [x] Serve Astro `dist/` through the `ASSETS` binding and route only `/api/*` to Worker handlers. (`wrangler dev`: static `/en/`, `/zh/`, `/`, 404 page did not invoke Worker code; `/api/*` did.)
+- [x] Add `/api/health` with no secrets or account details. (GET/HEAD 200 JSON `{status, service, version}`; 405 for other methods; strict API headers.)
+- [x] Add security headers/CSP based on actual built output, not a copied permissive template. (`public/_headers` CSP for static responses; `worker/lib/http.ts` for API; verified with `wrangler dev` curl.)
+- [ ] Deploy to a separate preview Worker or preview environment; do not overwrite the owner's existing endpoint without explicit confirmation. (Not performed: no Cloudflare credentials on the build machine. Workflow ready in `.github/workflows/deploy.yml`; owner adds `preview` environment secrets — `docs/DEPLOYMENT.md`.)
+- [x] Verify a static request does not invoke Worker code unnecessarily. (`wrangler dev` log on 22 Dec 2026 showed `worker_fetch` only for API requests.)
 
 ### Task 1.4 — Supabase project and baseline security
 
-- [ ] Create SQL migrations and private schema for the owner allowlist.
-- [ ] Establish explicit schema/table grants, RLS and storage policies.
-- [ ] Use published-content public SELECT only; owner mutation requires allowlist + AAL2.
-- [ ] Seed the owner UUID manually after the account is created; no public self-enrolment.
-- [ ] Add initial `supabase test db` tests for anon, non-owner, owner AAL1 and owner AAL2.
+- [x] Create SQL migrations and private schema for the owner allowlist. (5 migrations in `supabase/migrations/`; applied to local Supabase Postgres 17; not yet applied to the Singapore project.)
+- [x] Establish explicit schema/table grants, RLS and storage policies. (Explicit revokes/grants, RLS on all 11 public tables, private `media` bucket policies.)
+- [x] Use published-content public SELECT only; owner mutation requires allowlist + AAL2. (Verified by 85 pgTAP assertions for anon, non-owner, owner AAL1, owner AAL2 and service_role.)
+- [x] Seed the owner UUID manually after the account is created; no public self-enrolment. (No owner UUID seeded; `app_private.admin_users` is empty by design.)
+- [x] Add initial `supabase test db` tests for anon, non-owner, owner AAL1 and owner AAL2. (`supabase/tests/010_rls_and_grants.test.sql`, 85 assertions pass via `scripts/db/local-test.sh`. Full `supabase test db` was not run on this machine because `supabase start` failed under Kiri — see `docs/UNVERIFIED.md`.)
 
 ### Task 1.5 — build and deploy workflow
 
-- [ ] Add GitHub Action for pull-request validation and a protected deploy workflow.
-- [ ] Deploy static assets/Worker with Wrangler using a narrowly scoped Cloudflare API token stored as a GitHub secret.
-- [ ] Store no GitHub or Cloudflare deploy token in the browser or Supabase tables.
-- [ ] Verify a deliberately failing test prevents deployment.
+- [x] Add GitHub Action for pull-request validation and a protected deploy workflow. (`ci.yml` + `deploy.yml` with environment `preview`, manual dispatch and `koko-v2-preview` target guard; first Actions run pending push.)
+- [ ] Deploy static assets/Worker with Wrangler using a narrowly scoped Cloudflare API token stored as a GitHub secret. (Workflow ready; token + secret setup is an owner action — `docs/DEPLOYMENT.md`.)
+- [x] Store no GitHub or Cloudflare deploy token in the browser or Supabase tables. (No token in browser code, Supabase or the repository; only GitHub secret references.)
+- [x] Verify a deliberately failing test prevents deployment. (Local: a deliberate failing unit test made `npm run verify` exit 1; `deploy.yml` deploy job needs the `ci.yml` validation job. Actions run itself pending.)
 
 ### Task 1.6 — operational baseline
 
-- [ ] Add worker error logging with redaction, uptime/health check and a simple owner notification path.
-- [ ] Add backup scripts for Postgres logical dump and Storage object listing/download. Backup both database and Storage contents.
-- [ ] Document that GitHub Actions artifacts have retention limits and are not a permanent archive. Define monthly owner download to an offline/local destination.
-- [ ] Test restoring database + sample media object into a scratch project or local stack.
-- [ ] Do not add artificial keepalive writes to defeat Supabase free-tier inactivity pausing.
+- [ ] Add worker error logging with redaction, uptime/health check and a simple owner notification path. (Done: redacted logging in `worker/lib/log.ts`, `/api/health`, `scripts/check-health.mjs`. Pending: owner notification path — no bot token configured or approved.)
+- [x] Add backup scripts for Postgres logical dump and Storage object listing/download. Backup both database and Storage contents. (`scripts/backup-db.sh`, `scripts/restore-db.sh`, `scripts/backup-storage.mjs`, `scripts/restore-storage.mjs`.)
+- [x] Document that GitHub Actions artifacts have retention limits and are not a permanent archive. Define monthly owner download to an offline/local destination. (`docs/runbook.md` sections 5–6, `docs/OWNER-GUIDE.md`.)
+- [x] Test restoring database + sample media object into a scratch project or local stack. (22 Dec 2026 local scratch demo: DB restore counts matched; Storage backup/restore verified against a local Storage API test double in unit tests; hosted Storage restore not yet performed.)
+- [x] Do not add artificial keepalive writes to defeat Supabase free-tier inactivity pausing. (Worker `scheduled` handler is a no-op; no database heartbeat.)
 
-**Phase 1 gate:** safe preview is live, static assets and Worker API work, CI is green, RLS tests pass, security headers are verified, and database + Storage backup/restore procedure is demonstrated.
+**Phase 1 gate:** safe preview is live, static assets and Worker API work, CI is green, RLS tests pass, security headers are verified, and database + Storage backup/restore procedure is demonstrated. (Status 22 Dec 2026: local gate checks pass; remote preview, CI run and owner secret setup remain — see `STATUS.md`.)
 
 ---
 
@@ -209,13 +209,14 @@ File names may change if the implementation is clearer, but the responsibilities
 - [ ] Calendar date tile, selected-day panel, agenda item, empty state and filter controls.
 - [ ] Components must remain understandable with CSS animation disabled.
 
-### Task 2.3 — `/styleguide` and SVG/asset references
+### Task 2.3 — `/styleguide` and design references
 
 - [ ] Build `/styleguide` with materials, tokens, type, controls, event cards and calendar states in both launch languages.
-- [ ] Use `mockups/v2-selected-design/02-dark-visual-theme-reference.png` for visual skin and `01-content-layout-reference.png` for homepage content composition only. Do not use `mockups/archive/v2-low-fidelity-wireframe/` as a design reference.
-- [ ] Capture 360, 390, 820, 1024, 1280 and 1920 px screenshots.
+- [ ] Use `mockups/v2-selected-design/02-dark-visual-theme-reference.png` for visual skin, `01-content-layout-reference.png` for desktop homepage content composition only, and `03-mobile-layout-reference.png` for phone screen composition. Follow `docs/MOBILE-DESIGN.md` for actual mobile behavior. Do not use `mockups/archive/v2-low-fidelity-wireframe/` as a design reference.
+- [ ] Implement mobile header/bottom navigation, Home, Events/Agenda, Calendar, Event Detail and Menu responsive variants.
+- [ ] Capture 360, 390, 430, 820, 1024, 1280 and 1920 px screenshots; include phone landscape 844×390.
 
-**Phase 2 gate:** styleguide passes contrast and responsive checks; owner approves the Island Field Journal — Dark Edition direction before page construction continues.
+**Phase 2 gate:** styleguide passes contrast and responsive checks; owner approves desktop and mobile screenshots for the Island Field Journal — Dark Edition direction before page construction continues.
 
 ---
 
@@ -251,7 +252,8 @@ File names may change if the implementation is clearer, but the responsibilities
 - [ ] Calendar month grid Monday-first; count markers only where events overlap the local day.
 - [ ] Agenda view; default on phone. Calendar view accessible via an explicit switch.
 - [ ] Date selection, filters and month navigation update URL query parameters for shareable filtered views.
-- [ ] Desktop/tablet may show selected-day panel beside calendar; phone shows events below the compact calendar or in an accessible sheet.
+- [ ] Desktop/tablet may show selected-day panel beside calendar; phone shows events below the compact calendar, never in a squeezed side panel.
+- [ ] Mobile date strip, filter sheet, event cards and selected-day result follow `docs/MOBILE-DESIGN.md`; test 360 px width and touch targets.
 - [ ] Test multi-day overlaps, month/year boundary, all-day events, missing end time and timezone conversions.
 
 ### Task 3.5 — owner authentication and admin shell
@@ -339,10 +341,12 @@ File names may change if the implementation is clearer, but the responsibilities
 
 ### Task 5.1 — responsive, i18n and accessibility matrix
 
-- [ ] Every public route and key event/calendar state at 360, 390, 820, 1024, 1280, 1920 and phone landscape 844×390.
+- [ ] Every public route and key event/calendar state at 360, 375, 390, 414, 430, 820, 1024, 1280, 1920 and phone landscape 844×390.
+- [ ] Capture Home, Events/Agenda, Calendar, Event Detail and Menu at 360, 390 and 430 px; compare to `03-mobile-layout-reference.png` and `docs/MOBILE-DESIGN.md`.
 - [ ] Test both launch languages and long Chinese event names.
 - [ ] Keyboard-only; screen reader; focus management; Escape close; labels; contrast; reduced motion.
-- [ ] Event calendar mobile usability and agenda default checked by owner on real phone.
+- [ ] Event calendar mobile usability and Agenda default checked by owner on a real phone.
+- [ ] Bottom navigation safe-area behavior, phone menu/focus handling and non-obscured last-content states checked on a real phone.
 
 ### Task 5.2 — security review
 

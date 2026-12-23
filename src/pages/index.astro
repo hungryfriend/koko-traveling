@@ -1,0 +1,28 @@
+---
+import { getSiteUrl } from '../config/site';
+import { translate } from '../i18n';
+
+const target = '/en/';
+const targetUrl = `${getSiteUrl()}${target}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <title>Koko Traveling</title>
+    <link rel="canonical" href={targetUrl} />
+    <link rel="alternate" hreflang="en" href={targetUrl} />
+    <link rel="alternate" hreflang="zh-Hans" href="/zh/" />
+    <link rel="alternate" hreflang="x-default" href={targetUrl} />
+  </head>
+  <body>
+    <p>
+      {translate('en', 'root.prompt')}
+      <a href="/en/">{translate('en', 'lang.en')}</a> ·
+      <a href="/zh/">{translate('en', 'lang.zh')}</a>
+    </p>
+  </body>
+</html>

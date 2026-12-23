@@ -2,7 +2,7 @@
 
 **Design direction:** Owner-approved on 21 December 2026  
 **Working name:** Island Field Journal — Dark Edition  
-**Reference rule:** use `mockups/v2-selected-design/02-dark-visual-theme-reference.png` for the visual skin and `mockups/v2-selected-design/01-content-layout-reference.png` for content composition only. The two references have deliberately different roles.
+**Reference rule:** use `mockups/v2-selected-design/02-dark-visual-theme-reference.png` for the visual skin, `01-content-layout-reference.png` for desktop homepage composition only, and `03-mobile-layout-reference.png` for phone screen composition. `docs/MOBILE-DESIGN.md` is the canonical mobile behavior specification.
 
 ## 1. Design thesis
 
@@ -151,10 +151,13 @@ The homepage is editorial and event-first. Do not let stories, a generic destina
 
 ## 10. Responsive behavior
 
-- **Phone ≤600 px:** compact header; headline and featured event first; category strip can horizontally scroll; “Up next” cards become a clear vertical agenda/list; Calendar page defaults to Agenda, with a compact month picker available. Avoid squeezing the desktop side-by-side hero composition into tiny columns.
-- **Tablet 601–1024 px:** hero can become two stacked zones or a controlled split; keep featured event close to headline; show 2 event cards per row when space permits.
-- **Desktop >1024 px:** preserve the asymmetric hero: headline left, featured-event module right, compact date rail; category strip below; 3-card “Up next” row.
-- Validate at 360, 390, 820, 1024, 1280 and 1920 px plus phone landscape 844×390. No horizontal page overflow.
+Mobile is an art-directed layout, not a scaled-down desktop. The canonical screen-by-screen requirements are in `docs/MOBILE-DESIGN.md`; the phone composition reference is `mockups/v2-selected-design/03-mobile-layout-reference.png`.
+
+- **Phone ≤600 px:** compact header and labelled bottom navigation; stack the headline, CTA and featured event; use a functional horizontal date strip; category controls scroll horizontally; “Up next” becomes a vertical agenda; Events defaults to Agenda; calendar uses a compact seven-day grid only when date targets remain touchable, with selected-day events below. Event detail and menu follow the mobile spec.
+- **Tablet 601–1024 px:** hero may use two stacked zones or a controlled split; retain the event-first hierarchy; show two event cards per row where comfortable; do not force desktop navigation below its usable width.
+- **Desktop >1024 px:** preserve the asymmetric hero: headline left, featured-event module right, compact date rail; category strip below; three-card “Up next” row.
+- **All breakpoints:** no horizontal page overflow; respect safe areas, dynamic viewport and on-screen keyboards; never let sticky/bottom navigation obscure the final content/action.
+- Validate 360, 375, 390, 414, 430, 820, 1024, 1280 and 1920 px plus phone landscape 844×390. Capture key mobile route screenshots at 360, 390 and 430 px.
 
 ## 11. Asset and content rules
 
@@ -162,7 +165,7 @@ The homepage is editorial and event-first. Do not let stories, a generic destina
 - Keep asset focal points clear of headline and feature panel. Define object-position per breakpoint when needed.
 - Use responsive AVIF/WebP with fallback; size/crop art direction for desktop and mobile. Provide useful alt text and attribution/license records.
 - Never bake event dates, titles, translated text or status into the background image.
-- The two selected design reference images are concept art only. Any event names, dates, prices, venues and labels depicted in them are fictional/illustrative and must never be seeded as real events.
+- The three selected design reference images are concept art only. Any event names, dates, prices, venues and labels depicted in them are fictional/illustrative and must never be seeded as real events. The mobile image is a composition reference, not a flattened UI asset.
 - The prior cream wireframe previews in `mockups/archive/v2-low-fidelity-wireframe/` are retired. Do not use them as visual direction or pixel reference.
 
 ## 12. Quality checks

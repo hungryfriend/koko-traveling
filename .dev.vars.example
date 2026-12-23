@@ -1,0 +1,6 @@
+# Local Worker development variables for `wrangler dev`.
+# Copy this file to `.dev.vars` and fill values locally. Never commit `.dev.vars`.
+# Phase 1 Worker code needs no secrets. Names below are reserved for later phases.
+
+# SUPABASE_URL=https://your-project-ref.supabase.co
+# SUPABASE_PUBLISHABLE_KEY=your-publishable-key

@@ -1,4 +1,4 @@
-# Koko Traveling — Agent Rules (V2)
+# Koko Traveling — Agent Rules (V2.2)
 
 ## Product truth
 
@@ -10,7 +10,7 @@ English is primary (`/en/`). Simplified Chinese (`/zh/`, `zh-Hans`) launches wit
 
 1. Read this file, `STATUS.md`, `docs/DECISIONS.md`, `docs/UNVERIFIED.md` and the handoff rules in `docs/PHASE-PROMPTS.md`.
 2. Read only the global constraints and current phase of `docs/koko-master-plan.md`.
-3. Read only the detailed design/data/security/deployment sections needed for the assigned task.
+3. Read only the detailed design/data/security/deployment sections needed for the assigned task. For any public-page or responsive work, read `docs/DESIGN.md`, `docs/koko-design.md` and `docs/MOBILE-DESIGN.md`; use the selected mobile reference image for mobile composition.
 4. Check the repository state, branch and lockfile. Run install/test commands only when their files exist. **Do not run `npm ci` in the documentation-only stage before `package-lock.json` exists.**
 5. Update the first line of `STATUS.md` at task start and end. Commit finished work before stopping; record the next exact step and any blocker.
 6. Work only on the current phase branch. Do not start the next phase or push directly to `main`.
@@ -42,7 +42,7 @@ English is primary (`/en/`). Simplified Chinese (`/zh/`, `zh-Hans`) launches wit
 ## Always
 
 - Event discovery is the first product priority. On initial page load, visitors must immediately see current/upcoming event information or a helpful empty-state explanation; no intro gate comes first.
-- Use the **Island Field Journal — Dark Edition** design system in `docs/DESIGN.md`: near-black/night-jungle surfaces, cinematic Bali photography, ivory typography, restrained brass/gold details, tactile dark-enamel controls, editorial typography and subtle cartographic marks. The visual skin comes from `mockups/v2-selected-design/02-dark-visual-theme-reference.png`; homepage content composition comes from `mockups/v2-selected-design/01-content-layout-reference.png`. The first image is a layout reference only: do not copy its cream palette. Avoid generic glassmorphism and gratuitous 3D.
+- Use the **Island Field Journal — Dark Edition** design system in `docs/DESIGN.md`: near-black/night-jungle surfaces, cinematic Bali photography, ivory typography, restrained brass/gold details, tactile dark-enamel controls, editorial typography and subtle cartographic marks. The visual skin comes from `mockups/v2-selected-design/02-dark-visual-theme-reference.png`; desktop homepage content composition comes from `mockups/v2-selected-design/01-content-layout-reference.png`; mobile screen composition comes from `mockups/v2-selected-design/03-mobile-layout-reference.png`. The first content reference is layout-only: do not copy its cream palette. Follow `docs/MOBILE-DESIGN.md` for mobile behavior and responsive acceptance. Avoid generic glassmorphism and gratuitous 3D.
 - Make the calendar understandable without animation. Provide Calendar, Agenda and (only when reliable coordinates exist) Map views. Agenda view is essential on mobile.
 - Display event dates and times in the event venue's IANA timezone. Default Bali timezone is `Asia/Makassar` (WITA, UTC+8). Indonesia-wide events must retain their own local timezone.
 - Show event source and last-verified information in the admin. Public event pages should show a meaningful update/verification date when relevant.
@@ -56,7 +56,7 @@ English is primary (`/en/`). Simplified Chinese (`/zh/`, `zh-Hans`) launches wit
 
 ## Responsive and quality matrix
 
-Check 360, 390, 820, 1024, 1280 and 1920 px, plus phone landscape 844×390. Test English and Simplified Chinese, keyboard-only, screen reader labels, reduced motion on/off, Save-Data, slow network and at least one real phone. No horizontal overflow. The event calendar must remain usable at 360 px; Agenda is the default mobile view.
+Check 360, 375, 390, 414, 430, 820, 1024, 1280 and 1920 px, plus phone landscape 844×390. Capture Home, Events/Agenda, Calendar, Event Detail and Menu screenshots at 360, 390 and 430 px. Test English and Simplified Chinese, keyboard-only, screen reader labels, reduced motion on/off, Save-Data, slow network and at least one real phone. No horizontal overflow. The event calendar must remain usable at 360 px; Agenda is the default mobile view. Bottom navigation must respect safe areas and never cover content.
 
 Performance targets are budgets to measure, not guarantees: public-page LCP ≤2.5 s on the agreed test profile, CLS ≤0.1, no long-running animation loop off-screen, no mandatory WebGL, and no hero asset loaded before the page's event content is usable.
 
@@ -70,6 +70,7 @@ Use clear, specific, current language. Say what the event is, when and where it 
 |---|---|
 | Site and public contact configuration | `src/config/site.ts` |
 | Colour/type/spacing tokens | `src/styles/tokens.css`, `docs/DESIGN.md` |
+| Mobile layouts and phone interaction | `docs/MOBILE-DESIGN.md`, `mockups/v2-selected-design/03-mobile-layout-reference.png` |
 | Product and interaction requirements | `docs/koko-design.md` |
 | Data model and migration plan | `docs/DATA-MODEL.md`, `supabase/migrations/` |
 | Security and RLS | `docs/SECURITY.md`, `supabase/tests/` |

@@ -1,0 +1,4 @@
+-- No local sample rows in Phase 1.
+-- Event categories are seeded by migration 20261222000500_seed_categories.sql.
+-- Never ship placeholder events as real listings; production builds must fail
+-- if sample rows remain (scripts/check-samples.mjs, later phase).

@@ -47,3 +47,15 @@
 - Kept the main calendar and event listings central; added explicit dark-first calendar component guidance.
 - Moved earlier low-fidelity SVG previews into `mockups/archive/v2-low-fidelity-wireframe/`; they are historical only and must not guide styling.
 - Added two separate high-fidelity visual references with explicit responsibilities: visual skin versus content layout. All event names/dates shown are illustrative only.
+
+
+## V2.2 — mobile reference design and responsive specification
+
+**Date:** 22 December 2026
+
+- Added `mockups/v2-selected-design/03-mobile-layout-reference.png`, a four-screen phone concept for Home, Events/Agenda, Event Detail and Menu.
+- Added `docs/MOBILE-DESIGN.md` as the canonical mobile behavior, layout, accessibility and performance specification.
+- Added `mockups/v2-selected-design/MOBILE-REFERENCE-GUIDE.md` to clarify how the mobile reference works with the selected desktop content and dark visual references.
+- Updated `AGENTS.md`, README, design documents, phase prompts and master plan with mobile-specific implementation and screenshot gates.
+- Made Agenda the explicit default mobile event view; added requirements for bottom navigation, safe areas, thumb-friendly date controls, filter sheets, Chinese text wrapping and mobile image art direction.
+- The generated reference contains illustrative sample event facts only; it is not a flattened UI or source of production content.

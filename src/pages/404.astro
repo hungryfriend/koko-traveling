@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { translate } from '../i18n';
+---
+
+<BaseLayout
+  locale="en"
+  titleKey="notfound.heading"
+  descriptionKey="notfound.body"
+  path="/"
+  noindex={true}
+>
+  <section class="hero">
+    <h1>{translate('en', 'notfound.heading')}</h1>
+    <p class="lede">{translate('en', 'notfound.body')}</p>
+    <p>
+      <a class="not-found-link" href="/en/">{translate('en', 'notfound.link')}</a>
+    </p>
+  </section>
+</BaseLayout>

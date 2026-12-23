@@ -66,3 +66,39 @@ China accessibility is best-effort only. Test the actual deployed hostname, firs
 - Phase 3: content publishing in preview; public HTML includes event content; draft not public.
 - Phase 5: no open high security issue; restore test; responsive/performance/accessibility evidence.
 - Phase 6: owner publishes and unpublishes an event, verifies source status changes, sees the homepage spotlight update, and completes rollback exercise.
+
+## Phase 1 implementation status (22 December 2026)
+
+### Worker and static assets
+
+- `wrangler.jsonc`: `name: koko-v2-preview` (preview only; production `koko` is not targeted), `main: worker/index.ts`, `compatibility_date: 2026-12-22`, `assets.directory: ./dist`, `assets.binding: ASSETS`, `assets.run_worker_first: ["/api/*"]`, `assets.not_found_handling: "404-page"`, `observability.enabled: true`. No routes, custom domains or Cron Triggers are configured in Phase 1.
+- `worker/index.ts` handles `GET|HEAD /api/health` (JSON `{status, service, version}`; 405 for other methods), returns JSON 404 for other `/api/*` paths, and falls back to `env.ASSETS.fetch` for non-API requests. Errors return a generic JSON 500 and are logged through `worker/lib/log.ts` with redaction.
+- Static responses get headers from `public/_headers` (CSP without inline or third-party origins, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS, COOP). API responses get their own strict headers in `worker/lib/http.ts`. Re-check `public/_headers` whenever a later phase adds scripts, inline styles or external origins.
+- `public/.assetsignore` excludes env files, source maps and OS files from upload if they ever appear in `dist/`.
+- Local verification with Wrangler 4.176.2: `wrangler deploy --dry-run` read 11 asset files and bound `env.ASSETS`; `wrangler dev` served `/en/`, `/zh/`, `/` and the 404 page without invoking Worker code (no `worker_fetch` log line), while `/api/health` logged `worker_fetch` and returned the health JSON. `_headers` and `.assetsignore` are not served as assets.
+
+### Security headers and CSP policy
+
+The current CSP is `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`. The Phase 1 build has no inline scripts, no inline styles and no external origins (`build.inlineStylesheets: 'never'`, system fonts). Update this list together with the first inline script/style or external origin, and verify with `wrangler dev`.
+
+### Preview deployment setup (owner action, manual dispatch only)
+
+`.github/workflows/deploy.yml` runs only on manual `workflow_dispatch` with input `confirm=deploy-preview`, on `main` or `phase/1-scaffold`, behind the GitHub environment `preview`. It calls `ci.yml` first; a failed validation job blocks the deploy job.
+
+Owner setup in the GitHub repository (values never go in chat or Git):
+
+1. Settings → Environments → New environment `preview` → add yourself as a required reviewer; restrict deployment branches to `main` (and `phase/1-scaffold` during Phase 1 if wanted).
+2. Create a Cloudflare API token (My Profile → API Tokens → Create Token → Custom token) with the narrowest scope: Account → Workers Scripts → Edit. If Wrangler asks for account lookup, add Account → Account Settings → Read for the same account only.
+3. Add repository (or `preview` environment) secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+4. Optional: add environment variable `PREVIEW_HEALTH_URL` = `https://koko-v2-preview.<your-subdomain>.workers.dev/api/health` so the workflow runs the health check after deploy.
+5. Actions → "Deploy preview Worker" → Run workflow → branch `main` or `phase/1-scaffold`, input `deploy-preview` → approve the `preview` environment.
+
+Notes:
+
+- A new Worker `koko-v2-preview` does not inherit variables or secrets from `koko`. Phase 1 needs none. Add `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` to the preview Worker only when a feature reads them, and never store secret/service-role keys in it.
+- To validate the target check locally: `npx wrangler deploy --dry-run --outdir .wrangler/dry-run` prints `env.ASSETS` and exits before uploading.
+- Production `koko` remains untouched. Changing `name` to `koko` requires the deferred Phase 0 Worker inspection, rollback review and explicit owner approval.
+
+### GitHub Actions allowance
+
+CI runs on pull requests to `main`, on manual dispatch, and when called by the deploy workflow. It has two jobs: `app` (format, Biome lint, strict typecheck, unit tests, i18n, build, wrangler dry-run, gitleaks, OSV Scanner) and `database` (migrations + pgTAP on the Supabase Postgres 17 image). No scheduled workflow exists in Phase 1. Check GitHub Billing → Actions for the private repository allowance before adding more workflows; do not enable paid overage.
