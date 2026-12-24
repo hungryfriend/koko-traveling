@@ -1,0 +1,18 @@
+---
+import { type Locale, localePath, translate } from "../../i18n";
+import Icon from "../ui/Icon.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<a class="brand" href={localePath(locale)} aria-label={translate(locale, "brand.home")}>
+  <span class="brand__mark"><Icon name="compass" /></span>
+  <span class="brand__text">
+    <span class="brand__name">Koko</span>
+    <span class="brand__sub">Traveling</span>
+  </span>
+</a>

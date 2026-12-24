@@ -1,0 +1,65 @@
+---
+import { type Locale, translate } from "../../i18n";
+import Icon from "../ui/Icon.astro";
+import Brand from "./Brand.astro";
+import LangSwitch from "./LangSwitch.astro";
+
+export interface NavLink {
+  label: string;
+  href: string;
+  current?: boolean;
+}
+
+interface Props {
+  locale: Locale;
+  path?: string;
+  links: NavLink[];
+  showMenu?: boolean;
+  menuHref?: string;
+  compact?: boolean;
+  class?: string;
+}
+
+const {
+  locale,
+  path = "/",
+  links,
+  showMenu = true,
+  menuHref = "#screen-menu",
+  compact = false,
+  class: className,
+} = Astro.props;
+---
+
+<header class:list={["site-header", compact && "site-header--compact", className]}>
+  <div class="site-header__inner container">
+    <Brand locale={locale} />
+    <nav class="site-nav" aria-label={translate(locale, "nav.primary")}>
+      <ul>
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} aria-current={link.current ? "page" : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <LangSwitch locale={locale} path={path} />
+      {
+        showMenu && (
+          <a
+            class="btn btn--icon btn--secondary site-header__menu-btn"
+            href={menuHref}
+            aria-label={translate(locale, "nav.menu")}
+          >
+            <Icon name="menu" />
+          </a>
+        )
+      }
+    </div>
+  </div>
+</header>

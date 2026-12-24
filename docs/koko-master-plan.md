@@ -195,28 +195,28 @@ File names may change if the implementation is clearer, but the responsibilities
 
 ### Task 2.1 — tokens and typography
 
-- [ ] Implement tokens from `docs/DESIGN.md` with CSS variables.
-- [ ] Self-host approved fonts and include their license files, or use system fallbacks.
-- [ ] Implement dark enamel, subtle brushed-brass details, restrained topographic engraving and high-quality dark overlays over photography. Parchment is a minor ticket/label accent only; do not create a cream page canvas or large cream event panels.
-- [ ] Verify WCAG 2.2 AA contrast across default, hover, focus, selected, disabled and status states.
+- [x] Implement tokens from `docs/DESIGN.md` with CSS variables. (24 Dec 2026: `src/styles/tokens.css`; `--muted-400` adjusted to `#B0B4A7`, copper text restricted to night surfaces, status tokens added.)
+- [x] Self-host approved fonts and include their license files, or use system fallbacks. (24 Dec 2026: Fraunces, Manrope and IBM Plex Mono WOFF2 in `public/fonts/`; OFL files in `public/fonts/licenses/`; Chinese uses the system CJK stack.)
+- [x] Implement dark enamel, subtle brushed-brass details, restrained topographic engraving and high-quality dark overlays over photography. Parchment is a minor ticket/label accent only; do not create a cream page canvas or large cream event panels. (24 Dec 2026: tokens, CSS surface layers, `public/textures/topo-contours.svg`, paper date stubs; photo surfaces are marked placeholders until licensed media exists.)
+- [x] Verify WCAG 2.2 AA contrast across default, hover, focus, selected, disabled and status states. (24 Dec 2026: `tests/unit/design-tokens.test.ts` checks contrast, no hard-coded colours, no `backdrop-filter`, no inline styles; 35 unit tests pass.)
 
 ### Task 2.2 — reusable components
 
-- [ ] Buttons: raised/pressed tactile states with visible keyboard focus.
-- [ ] Category stamps and status tags: text labels, not color-only.
-- [ ] Ticket-style event card with date stub and clear tap target.
-- [ ] Navigation responsive and accessible; Events first.
-- [ ] Calendar date tile, selected-day panel, agenda item, empty state and filter controls.
-- [ ] Components must remain understandable with CSS animation disabled.
+- [x] Buttons: raised/pressed tactile states with visible keyboard focus. (24 Dec 2026: `src/components/ui/Button.astro`; variants primary, secondary, copper, quiet, selected, disabled, icon.)
+- [x] Category stamps and status tags: text labels, not color-only. (24 Dec 2026: `CategoryStamp.astro`, `StatusTag.astro`; every status has text plus a symbol.)
+- [x] Ticket-style event card with date stub and clear tap target. (24 Dec 2026: `EventCard.astro`, `DateStub.astro`; whole card is one link with focus ring and 44 px target.)
+- [x] Navigation responsive and accessible; Events first. (24 Dec 2026: `SiteHeader.astro`, `LangSwitch.astro`, `BottomNav.astro`, `MenuPanel.astro`; labeled controls, safe-area padding, Events first.)
+- [x] Calendar date tile, selected-day panel, agenda item, empty state and filter controls. (24 Dec 2026: `CalendarMonth.astro`, `SelectedDayPanel.astro`, `AgendaItem.astro`, `EmptyState.astro`, `FilterControls.astro`, `DateRail.astro`.)
+- [x] Components must remain understandable with CSS animation disabled. (24 Dec 2026: information is static HTML/CSS; transitions are limited to feedback and respect reduced motion.)
 
 ### Task 2.3 — `/styleguide` and design references
 
-- [ ] Build `/styleguide` with materials, tokens, type, controls, event cards and calendar states in both launch languages.
-- [ ] Use `mockups/v2-selected-design/02-dark-visual-theme-reference.png` for visual skin, `01-content-layout-reference.png` for desktop homepage content composition only, and `03-mobile-layout-reference.png` for phone screen composition. Follow `docs/MOBILE-DESIGN.md` for actual mobile behavior. Do not use `mockups/archive/v2-low-fidelity-wireframe/` as a design reference.
-- [ ] Implement mobile header/bottom navigation, Home, Events/Agenda, Calendar, Event Detail and Menu responsive variants.
-- [ ] Capture 360, 390, 430, 820, 1024, 1280 and 1920 px screenshots; include phone landscape 844×390.
+- [x] Build `/styleguide` with materials, tokens, type, controls, event cards and calendar states in both launch languages. (24 Dec 2026: `/en/styleguide/`, `/zh/styleguide/`, `/styleguide/` redirect; clearly marked sample content; noindex.)
+- [x] Use `mockups/v2-selected-design/02-dark-visual-theme-reference.png` for visual skin, `01-content-layout-reference.png` for desktop homepage content composition only, and `03-mobile-layout-reference.png` for phone screen composition. Follow `docs/MOBILE-DESIGN.md` for actual mobile behavior. Do not use `mockups/archive/v2-low-fidelity-wireframe/` as a design reference. (24 Dec 2026: screen previews follow these roles; no archived wireframes used.)
+- [x] Implement mobile header/bottom navigation, Home, Events/Agenda, Calendar, Event Detail and Menu responsive variants. (24 Dec 2026: responsive previews in `StyleguideScreens.astro`; at ≤600 px the phone composition is used with compact header and bottom navigation.)
+- [x] Capture 360, 390, 430, 820, 1024, 1280 and 1920 px screenshots; include phone landscape 844×390. (24 Dec 2026: `docs/screenshots/phase-2/`; full-page styleguide EN at all widths, ZH at 390/1280/844×390, and five screen previews in EN and ZH at 360/390/430/844×390.)
 
-**Phase 2 gate:** styleguide passes contrast and responsive checks; owner approves desktop and mobile screenshots for the Island Field Journal — Dark Edition direction before page construction continues.
+**Phase 2 gate:** styleguide passes contrast and responsive checks; owner approves desktop and mobile screenshots for the Island Field Journal — Dark Edition direction before page construction continues. (Status 24 Dec 2026: implementation complete on `phase/2-design-system`; `npm run verify` passes; waiting for owner approval.)
 
 ---
 

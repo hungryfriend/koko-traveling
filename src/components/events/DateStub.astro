@@ -1,0 +1,16 @@
+---
+interface Props {
+  month: string;
+  day: string;
+  weekday: string;
+  class?: string;
+}
+
+const { month, day, weekday, class: className } = Astro.props;
+---
+
+<span class:list={["date-stub", className]} aria-hidden="true">
+  <span class="date-stub__month">{month}</span>
+  <span class="date-stub__day">{day}</span>
+  <span class="date-stub__weekday">{weekday}</span>
+</span>

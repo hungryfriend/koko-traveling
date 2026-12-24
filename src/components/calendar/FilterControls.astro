@@ -1,0 +1,119 @@
+---
+import { CATEGORY_KEYS, type CategoryKey } from "../../config/categories";
+import { type Locale, type UiKey, translate } from "../../i18n";
+import Icon from "../ui/Icon.astro";
+
+interface Props {
+  locale: Locale;
+  view?: "calendar" | "agenda";
+  range?: "today" | "tomorrow" | "weekend" | "month";
+  category?: "all" | CategoryKey;
+  location?: "all" | "bali" | "indonesia";
+  class?: string;
+}
+
+const {
+  locale,
+  view = "agenda",
+  range = "weekend",
+  category = "all",
+  location = "all",
+  class: className,
+} = Astro.props;
+
+const ranges: { value: "today" | "tomorrow" | "weekend" | "month"; key: UiKey }[] = [
+  { value: "today", key: "sg.calendar.range.today" },
+  { value: "tomorrow", key: "sg.calendar.range.tomorrow" },
+  { value: "weekend", key: "sg.calendar.range.weekend" },
+  { value: "month", key: "sg.calendar.range.month" },
+];
+
+const locations: { value: "all" | "bali" | "indonesia"; key: UiKey }[] = [
+  { value: "all", key: "sg.calendar.allLocations" },
+  { value: "bali", key: "sg.calendar.locationBali" },
+  { value: "indonesia", key: "sg.calendar.locationIndonesia" },
+];
+---
+
+<div class:list={["filter-controls", className]}>
+  <div class="segmented" role="group" aria-label={translate(locale, "sg.calendar.view")}>
+    <button
+      class="segment"
+      type="button"
+      aria-pressed={view === "calendar" ? "true" : "false"}
+    >
+      <Icon name="calendar" />
+      {translate(locale, "sg.calendar.view.calendar")}
+    </button>
+    <button class="segment" type="button" aria-pressed={view === "agenda" ? "true" : "false"}>
+      <Icon name="ticket" />
+      {translate(locale, "sg.calendar.view.agenda")}
+    </button>
+  </div>
+
+  <div
+    class="filter-row filter-row--scroll"
+    role="group"
+    aria-label={translate(locale, "sg.calendar.range")}
+  >
+    {
+      ranges.map((item) => (
+        <button
+          class="filter-chip"
+          type="button"
+          aria-pressed={range === item.value ? "true" : "false"}
+        >
+          {translate(locale, item.key)}
+        </button>
+      ))
+    }
+  </div>
+
+  <div
+    class="filter-row filter-row--scroll"
+    role="group"
+    aria-label={translate(locale, "sg.calendar.categories")}
+  >
+    <button
+      class="filter-chip"
+      type="button"
+      aria-pressed={category === "all" ? "true" : "false"}
+    >
+      {translate(locale, "sg.calendar.allCategories")}
+    </button>
+    {
+      CATEGORY_KEYS.map((key) => (
+        <button
+          class="filter-chip"
+          type="button"
+          aria-pressed={category === key ? "true" : "false"}
+        >
+          {translate(locale, `category.${key}` as UiKey)}
+        </button>
+      ))
+    }
+  </div>
+
+  <div
+    class="filter-row filter-row--scroll"
+    role="group"
+    aria-label={translate(locale, "sg.calendar.location")}
+  >
+    {
+      locations.map((item) => (
+        <button
+          class="filter-chip"
+          type="button"
+          aria-pressed={location === item.value ? "true" : "false"}
+        >
+          <Icon name="pin" />
+          {translate(locale, item.key)}
+        </button>
+      ))
+    }
+    <button class="filter-chip" type="button">
+      <Icon name="filter" />
+      {translate(locale, "sg.calendar.clear")}
+    </button>
+  </div>
+</div>

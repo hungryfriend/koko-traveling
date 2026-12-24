@@ -1,0 +1,304 @@
+---
+import { CATEGORY_KEYS } from "../../config/categories";
+import { type Locale, translate } from "../../i18n";
+import { productLinks } from "../../styleguide/nav";
+import { getSamples } from "../../styleguide/samples";
+import CalendarMonth from "../calendar/CalendarMonth.astro";
+import DateRail from "../calendar/DateRail.astro";
+import FilterControls from "../calendar/FilterControls.astro";
+import SelectedDayPanel from "../calendar/SelectedDayPanel.astro";
+import EventCard from "../events/EventCard.astro";
+import BottomNav from "../navigation/BottomNav.astro";
+import MenuPanel from "../navigation/MenuPanel.astro";
+import SiteHeader from "../navigation/SiteHeader.astro";
+import Button from "../ui/Button.astro";
+import CategoryStamp from "../ui/CategoryStamp.astro";
+import Icon from "../ui/Icon.astro";
+import StatusTag from "../ui/StatusTag.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const samples = getSamples(locale);
+---
+
+<section id="screens" class="sg-section" aria-labelledby="screens-title">
+  <div class="sg-section__head">
+    <p class="eyebrow">{translate(locale, "sg.toc.screens")}</p>
+    <h2 id="screens-title">{translate(locale, "sg.screens.title")}</h2>
+    <p class="section-intro">{translate(locale, "sg.screens.intro")}</p>
+    <p class="sg-note">{translate(locale, "sg.screens.caption")}</p>
+  </div>
+
+  <article class="screen-preview" aria-labelledby="preview-home-title">
+    <div class="screen-preview__head">
+      <h3 class="screen-preview__title" id="preview-home-title">
+        <Icon name="home" />
+        {translate(locale, "sg.screen.home")}
+      </h3>
+    </div>
+    <div class="screen-preview__canvas screen-home" id="screen-home">
+      <SiteHeader locale={locale} path="/styleguide/" links={productLinks(locale)} />
+
+      <section class="home-hero" aria-label={translate(locale, "sg.screen.home")}>
+        <div class="container home-hero__inner">
+          <div class="home-hero__copy">
+            <p class="eyebrow">{translate(locale, "sg.screen.homeEyebrow")}</p>
+            <p class="home-hero__title">{translate(locale, "home.heading")}</p>
+            <p class="home-hero__lead">{translate(locale, "sg.screen.homeLead")}</p>
+            <div class="home-hero__actions">
+              <Button href="#screen-events" icon="compass" iconAfter="arrow-right">
+                {translate(locale, "sg.buttons.explore")}
+              </Button>
+              <Button href="#screen-calendar" variant="secondary" icon="calendar">
+                {translate(locale, "sg.buttons.calendar")}
+              </Button>
+            </div>
+            <p class="home-hero__note">{translate(locale, "sg.screen.heroNote")}</p>
+          </div>
+          <EventCard event={samples.featured} locale={locale} variant="featured" />
+          <DateRail locale={locale} items={samples.dateRail} />
+        </div>
+      </section>
+
+      <section class="section container" aria-label={translate(locale, "sg.screen.categoryHeading")}>
+        <div class="row-head">
+          <h4 class="row-head__title">{translate(locale, "sg.screen.categoryHeading")}</h4>
+        </div>
+        <div class="category-strip">
+          {
+            CATEGORY_KEYS.map((category, index) => (
+              <CategoryStamp category={category} locale={locale} selected={index === 0} />
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="section container" aria-label={translate(locale, "sg.screen.upnext")}>
+        <div class="row-head">
+          <h4 class="row-head__title">{translate(locale, "sg.screen.upnext")}</h4>
+          <a class="row-head__link" href="#screen-events">
+            {translate(locale, "sg.screen.seeAll")}
+            <Icon name="arrow-right" class="icon--sm" />
+          </a>
+        </div>
+        <div class="event-grid">
+          {
+            samples.upNext.map((event) => (
+              <EventCard event={event} locale={locale} />
+            ))
+          }
+        </div>
+      </section>
+
+      <BottomNav locale={locale} active="home" menuHref="#screen-menu" />
+    </div>
+  </article>
+
+  <article class="screen-preview" aria-labelledby="preview-events-title">
+    <div class="screen-preview__head">
+      <h3 class="screen-preview__title" id="preview-events-title">
+        <Icon name="calendar" />
+        {translate(locale, "sg.screen.events")}
+      </h3>
+    </div>
+    <div class="screen-preview__canvas screen-events" id="screen-events">
+      <SiteHeader locale={locale} path="/styleguide/" links={productLinks(locale, "events")} />
+
+      <div class="container screen-page">
+        <div>
+          <p class="screen-title">{translate(locale, "sg.screen.eventsTitle")}</p>
+          <p class="screen-lead">{translate(locale, "sg.screen.homeLead")}</p>
+        </div>
+
+        <div class="filter-card">
+          <FilterControls locale={locale} view="agenda" range="weekend" category="all" location="all" />
+        </div>
+
+        <div class="events-layout">
+          <div class="events-main">
+            <DateRail locale={locale} items={samples.dateRail} />
+            {
+              samples.agendaGroups.map((group) => (
+                <section class="agenda-group" aria-label={group.heading}>
+                  <p class="agenda-group__title">{group.heading}</p>
+                  <div class="stack-grid">
+                    {group.events.map((event) => (
+                      <EventCard event={event} locale={locale} />
+                    ))}
+                  </div>
+                </section>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <BottomNav locale={locale} active="events" menuHref="#screen-menu" />
+    </div>
+  </article>
+
+  <article class="screen-preview" aria-labelledby="preview-calendar-title">
+    <div class="screen-preview__head">
+      <h3 class="screen-preview__title" id="preview-calendar-title">
+        <Icon name="calendar" />
+        {translate(locale, "sg.screen.calendar")}
+      </h3>
+    </div>
+    <div class="screen-preview__canvas screen-calendar" id="screen-calendar">
+      <SiteHeader locale={locale} path="/styleguide/" links={productLinks(locale, "calendar")} />
+
+      <div class="container screen-page">
+        <div>
+          <p class="screen-title">{translate(locale, "sg.screen.calendarTitle")}</p>
+          <p class="screen-lead">{translate(locale, "sg.screen.timezoneNote")}</p>
+        </div>
+
+        <div class="calendar-layout">
+          <CalendarMonth
+            locale={locale}
+            title={samples.calendarMonthTitle}
+            weekdays={samples.calendarWeekdays}
+            days={samples.calendarDays}
+          />
+          <SelectedDayPanel
+            locale={locale}
+            title={samples.selectedDayLabel}
+            countText={samples.selectedDayCount}
+            events={samples.selectedDayEvents}
+          />
+        </div>
+        <p class="sg-note">{translate(locale, "sg.calendar.mapNote")}</p>
+      </div>
+
+      <BottomNav locale={locale} active="events" menuHref="#screen-menu" />
+    </div>
+  </article>
+
+  <article class="screen-preview" aria-labelledby="preview-detail-title">
+    <div class="screen-preview__head">
+      <h3 class="screen-preview__title" id="preview-detail-title">
+        <Icon name="ticket" />
+        {translate(locale, "sg.screen.detail")}
+      </h3>
+    </div>
+    <div class="screen-preview__canvas screen-detail" id="screen-detail">
+      <SiteHeader locale={locale} path="/styleguide/" links={productLinks(locale)} />
+
+      <div class="container screen-page">
+        <div class="detail-layout">
+          <div class="detail-media">
+            <div class="detail-media__controls">
+              <a
+                class="btn btn--icon btn--secondary"
+                href="#screen-events"
+                aria-label={translate(locale, "sg.screen.back")}
+              >
+                <Icon name="arrow-left" />
+              </a>
+              <button
+                class="btn btn--icon btn--secondary"
+                type="button"
+                aria-label={translate(locale, "sg.screen.share")}
+              >
+                <Icon name="share" />
+              </button>
+            </div>
+            <p class="detail-media__note">
+              <Icon name="compass" />
+              {translate(locale, "sg.screen.heroNote")}
+            </p>
+          </div>
+
+          <div class="detail-content">
+            <div class="detail-tags">
+              <CategoryStamp category={samples.featured.category} locale={locale} static />
+              <StatusTag kind="verified" locale={locale} />
+            </div>
+            <p class="detail-title">{samples.featured.title}</p>
+            <ul class="detail-meta">
+              <li>
+                <Icon name="calendar" class="icon--sm" />
+                <span>{samples.featured.dateLine}</span>
+              </li>
+              <li>
+                <Icon name="clock" class="icon--sm" />
+                <span>{samples.featured.timeLine}</span>
+              </li>
+              <li>
+                <Icon name="pin" class="icon--sm" />
+                <span>{samples.featured.venue}</span>
+              </li>
+            </ul>
+            <p class="detail-desc">{samples.featured.summary}</p>
+            <div class="detail-actions">
+              <a class="btn btn--primary" href="#screen-detail">
+                <Icon name="external" />
+                {translate(locale, "sg.screen.officialSource")}
+              </a>
+              <a class="btn btn--secondary" href="#screen-detail">
+                <Icon name="globe" />
+                {translate(locale, "sg.screen.organizerSite")}
+              </a>
+            </div>
+
+            <div class="detail-section">
+              <h4>{translate(locale, "sg.screen.locationHeading")}</h4>
+              <p class="detail-desc">{samples.featured.venue}</p>
+              <p class="sg-note">{translate(locale, "sg.screen.locationNote")}</p>
+            </div>
+
+            <p class="detail-verified">
+              <Icon name="check" class="icon--sm" />
+              {translate(locale, "sg.screen.lastVerified")}
+            </p>
+          </div>
+
+          <div class="detail-related">
+            <h4>{translate(locale, "sg.screen.related")}</h4>
+            <div class="event-grid event-grid--two">
+              {
+                samples.related.map((event) => (
+                  <EventCard event={event} locale={locale} />
+                ))
+              }
+            </div>
+          </div>
+        </div>
+
+        <p class="sg-note">{translate(locale, "sg.screen.timezoneNote")}</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="screen-preview" aria-labelledby="preview-menu-title">
+    <div class="screen-preview__head">
+      <h3 class="screen-preview__title" id="preview-menu-title">
+        <Icon name="menu" />
+        {translate(locale, "sg.screen.menu")}
+      </h3>
+    </div>
+    <div class="screen-preview__canvas menu-screen" id="screen-menu">
+      <MenuPanel locale={locale} closeHref="#screen-home" />
+    </div>
+  </article>
+</section>
+
+<section id="accessibility" class="sg-section" aria-labelledby="a11y-title">
+  <div class="sg-section__head">
+    <p class="eyebrow">{translate(locale, "sg.toc.accessibility")}</p>
+    <h2 id="a11y-title">{translate(locale, "sg.a11y.title")}</h2>
+  </div>
+  <ul class="sg-a11y-list">
+    {
+      (["focus", "touch", "motion", "color", "backdrop", "contrast"] as const).map((key) => (
+        <li>
+          <Icon name="check" class="icon--sm" />
+          <span>{translate(locale, `sg.a11y.${key}` as const)}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>

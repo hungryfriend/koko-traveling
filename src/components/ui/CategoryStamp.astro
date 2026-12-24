@@ -1,0 +1,51 @@
+---
+import { CATEGORY_ICONS, type CategoryKey } from "../../config/categories";
+import { type Locale, type UiKey, translate } from "../../i18n";
+import Icon from "./Icon.astro";
+
+interface Props {
+  category: CategoryKey;
+  locale: Locale;
+  selected?: boolean;
+  static?: boolean;
+  href?: string;
+  class?: string;
+}
+
+const {
+  category,
+  locale,
+  selected = false,
+  static: isStatic = false,
+  href,
+  class: className,
+} = Astro.props;
+const label = translate(locale, `category.${category}` as UiKey);
+---
+
+{
+  isStatic ? (
+    <span class:list={["stamp", "stamp--static", className]}>
+      <Icon name={CATEGORY_ICONS[category]} />
+      <span>{label}</span>
+    </span>
+  ) : href ? (
+    <a
+      class:list={["stamp", className]}
+      href={href}
+      aria-pressed={selected ? "true" : "false"}
+    >
+      <Icon name={CATEGORY_ICONS[category]} />
+      <span>{label}</span>
+    </a>
+  ) : (
+    <button
+      class:list={["stamp", className]}
+      type="button"
+      aria-pressed={selected ? "true" : "false"}
+    >
+      <Icon name={CATEGORY_ICONS[category]} />
+      <span>{label}</span>
+    </button>
+  )
+}

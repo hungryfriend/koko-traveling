@@ -1,0 +1,34 @@
+---
+import { type Locale, translate } from "../../i18n";
+import type { SampleEvent } from "../../styleguide/samples";
+import AgendaItem from "../agenda/AgendaItem.astro";
+import Button from "../ui/Button.astro";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  countText: string;
+  events: SampleEvent[];
+}
+
+const { locale, title, countText, events } = Astro.props;
+---
+
+<section class="day-panel" aria-label={title}>
+  <div class="day-panel__head">
+    <h4 class="day-panel__title">{title}</h4>
+    <span class="day-panel__count">{countText}</span>
+  </div>
+  <div class="agenda-list" aria-live="polite">
+    {
+      events.map((event) => (
+        <AgendaItem event={event} locale={locale} />
+      ))
+    }
+  </div>
+  <div class="day-panel__footer">
+    <Button href="#screen-events" variant="secondary" size="sm" iconAfter="arrow-right">
+      {translate(locale, "sg.calendar.more")}
+    </Button>
+  </div>
+</section>

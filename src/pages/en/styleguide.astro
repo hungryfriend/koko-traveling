@@ -1,0 +1,15 @@
+---
+import StyleguideContent from "../../components/styleguide/StyleguideContent.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  locale="en"
+  titleKey="sg.meta.title"
+  descriptionKey="sg.meta.description"
+  path="/styleguide/"
+  noindex={true}
+  flush={true}
+>
+  <StyleguideContent locale="en" />
+</BaseLayout>

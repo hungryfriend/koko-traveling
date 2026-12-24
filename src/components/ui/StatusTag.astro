@@ -1,0 +1,36 @@
+---
+import { type Locale, type UiKey, translate } from "../../i18n";
+import Icon from "./Icon.astro";
+import type { IconName } from "./icons";
+
+type StatusKind =
+  | "verified"
+  | "scheduled"
+  | "postponed"
+  | "cancelled"
+  | "sold_out"
+  | "completed";
+
+interface Props {
+  kind: StatusKind;
+  locale: Locale;
+  class?: string;
+}
+
+const TAGS: Record<StatusKind, { key: UiKey; icon: IconName; modifier: string }> = {
+  verified: { key: "status.verified", icon: "check", modifier: "tag--verified" },
+  scheduled: { key: "status.scheduled", icon: "clock", modifier: "tag--scheduled" },
+  postponed: { key: "status.postponed", icon: "alert", modifier: "tag--postponed" },
+  cancelled: { key: "status.cancelled", icon: "x", modifier: "tag--cancelled" },
+  sold_out: { key: "status.sold_out", icon: "slash-circle", modifier: "tag--sold_out" },
+  completed: { key: "status.completed", icon: "check", modifier: "tag--completed" },
+};
+
+const { kind, locale, class: className } = Astro.props;
+const tag = TAGS[kind];
+---
+
+<span class:list={["tag", tag.modifier, className]}>
+  <Icon name={tag.icon} class="icon--sm" />
+  <span>{translate(locale, tag.key)}</span>
+</span>

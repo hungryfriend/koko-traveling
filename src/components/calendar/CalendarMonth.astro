@@ -1,0 +1,99 @@
+---
+import { type Locale, translate } from "../../i18n";
+import type { SampleCalendarDay } from "../../styleguide/samples";
+import Icon from "../ui/Icon.astro";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  weekdays: readonly string[];
+  days: SampleCalendarDay[];
+  dayHref?: string;
+}
+
+const { locale, title, weekdays, days, dayHref = "#screen-events" } = Astro.props;
+
+const dayClasses = (day: SampleCalendarDay) => [
+  "calendar-day",
+  day.inMonth ? "" : "calendar-day--muted",
+  day.count > 0 ? "calendar-day--has-events" : "calendar-day--empty",
+  day.isToday ? "calendar-day--today" : "",
+  day.isSelected ? "calendar-day--selected" : "",
+];
+---
+
+<section class="calendar-panel" aria-label={translate(locale, "sg.calendar.month")}>
+  <div class="calendar-header">
+    <button
+      class="btn btn--icon btn--secondary"
+      type="button"
+      aria-label={translate(locale, "sg.calendar.prev")}
+    >
+      <Icon name="chevron-left" />
+    </button>
+    <h4 class="calendar-header__title">{title}</h4>
+    <button
+      class="btn btn--icon btn--secondary"
+      type="button"
+      aria-label={translate(locale, "sg.calendar.next")}
+    >
+      <Icon name="chevron-right" />
+    </button>
+  </div>
+
+  <div class="calendar-weekdays" aria-hidden="true">
+    {
+      weekdays.map((label) => (
+        <span>{label}</span>
+      ))
+    }
+  </div>
+
+  <div class="calendar-grid">
+    {
+      days.map((day) =>
+        day.count > 0 ? (
+          <a
+            class:list={dayClasses(day)}
+            href={dayHref}
+            aria-label={day.ariaLabel}
+            aria-current={day.isSelected ? "date" : undefined}
+          >
+            <span class="calendar-day__number" aria-hidden="true">
+              {day.day}
+            </span>
+            <span class="calendar-day__count" aria-hidden="true">
+              {day.count}
+            </span>
+          </a>
+        ) : (
+          <span class:list={dayClasses(day)}>
+            <span class="calendar-day__number" aria-hidden="true">
+              {day.day}
+            </span>
+            <span class="visually-hidden">{day.ariaLabel}</span>
+          </span>
+        ),
+      )
+    }
+  </div>
+
+  <ul class="calendar-legend" aria-label={translate(locale, "sg.calendar.title")}>
+    <li>
+      <span class="legend-swatch legend-swatch--today" aria-hidden="true"></span>
+      {translate(locale, "sg.calendar.legend.today")}
+    </li>
+    <li>
+      <span class="legend-swatch legend-swatch--selected" aria-hidden="true">✓</span>
+      {translate(locale, "sg.calendar.legend.selected")}
+    </li>
+    <li>
+      <span class="legend-swatch legend-swatch--events" aria-hidden="true">2</span>
+      {translate(locale, "sg.calendar.legend.events")}
+    </li>
+    <li>
+      <span class="legend-swatch legend-swatch--muted" aria-hidden="true"></span>
+      {translate(locale, "sg.calendar.legend.muted")}
+    </li>
+  </ul>
+</section>
