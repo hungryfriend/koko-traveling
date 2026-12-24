@@ -1,0 +1,66 @@
+---
+import { type Locale, type UiKey, localePath, translate } from "../../i18n";
+import Icon from "../ui/Icon.astro";
+import type { IconName } from "../ui/icons";
+import Brand from "./Brand.astro";
+import LangSwitch from "./LangSwitch.astro";
+
+interface Props {
+  locale: Locale;
+  closeHref?: string;
+  class?: string;
+}
+
+const { locale, closeHref = "#screen-home", class: className } = Astro.props;
+
+const rows: { key: string; labelKey: UiKey; icon: IconName; href: string }[] = [
+  { key: "events", labelKey: "nav.events", icon: "calendar", href: localePath(locale, "/events/") },
+  { key: "explore", labelKey: "nav.explore", icon: "map", href: `${localePath(locale)}#explore` },
+  { key: "stories", labelKey: "nav.stories", icon: "book", href: localePath(locale, "/stories/") },
+  { key: "videos", labelKey: "nav.videos", icon: "video", href: localePath(locale, "/videos/") },
+  { key: "about", labelKey: "nav.about", icon: "info", href: localePath(locale, "/about/") },
+  { key: "contact", labelKey: "nav.contact", icon: "users", href: localePath(locale, "/contact/") },
+];
+---
+
+<div class:list={["menu-panel", className]}>
+  <div class="menu-panel__head">
+    <Brand locale={locale} />
+    <a
+      class="btn btn--icon btn--secondary"
+      href={closeHref}
+      aria-label={translate(locale, "nav.close")}
+    >
+      <Icon name="close" />
+    </a>
+  </div>
+
+  <div class="menu-panel__motif" aria-hidden="true">
+    <Icon name="compass" />
+  </div>
+
+  <nav aria-label={translate(locale, "nav.primary")}>
+    <ul class="menu-list">
+      {
+        rows.map((row) => (
+          <li>
+            <a class="menu-row" href={row.href}>
+              <Icon name={row.icon} />
+              <span>{translate(locale, row.labelKey)}</span>
+              <Icon name="arrow-right" class="menu-row__arrow" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <div>
+    <p class="menu-panel__section-label">{translate(locale, "nav.language")}</p>
+    <div class="menu-panel__lang">
+      <LangSwitch locale={locale} path="/styleguide/" />
+    </div>
+  </div>
+
+  <p class="menu-panel__note">{translate(locale, "sg.nav.menuNote")}</p>
+</div>

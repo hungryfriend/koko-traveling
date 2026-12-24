@@ -1,5 +1,5 @@
 ---
-import { type Locale, translate } from '../i18n';
+import { type Locale, translate } from "../i18n";
 
 interface Props {
   locale: Locale;
@@ -8,15 +8,18 @@ interface Props {
 const { locale } = Astro.props;
 ---
 
-<section class="hero">
-  <h1>{translate(locale, 'home.heading')}</h1>
-  <p class="lede">{translate(locale, 'home.intro')}</p>
+<section class="section">
+  <p class="eyebrow">{translate(locale, "sg.hero.eyebrow")}</p>
+  <h1>{translate(locale, "home.heading")}</h1>
+  <p class="lede">{translate(locale, "home.intro")}</p>
 </section>
-<section class="panel" aria-labelledby="status-heading">
-  <h2 id="status-heading">{translate(locale, 'home.status.heading')}</h2>
-  <p>{translate(locale, 'home.status.body')}</p>
-</section>
-<section class="panel" aria-labelledby="events-heading">
-  <h2 id="events-heading">{translate(locale, 'events.heading')}</h2>
-  <p>{translate(locale, 'events.empty')}</p>
-</section>
+<div class="sg-grid sg-grid--2">
+  <section class="sg-panel" aria-labelledby="status-heading">
+    <h2 id="status-heading">{translate(locale, "home.status.heading")}</h2>
+    <p>{translate(locale, "home.status.body")}</p>
+  </section>
+  <section class="sg-panel" aria-labelledby="events-heading">
+    <h2 id="events-heading">{translate(locale, "events.heading")}</h2>
+    <p>{translate(locale, "events.empty")}</p>
+  </section>
+</div>

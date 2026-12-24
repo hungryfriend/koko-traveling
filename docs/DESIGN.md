@@ -54,7 +54,7 @@ Rules:
 - Use gold as a controlled accent, not as paragraph text. Large gold headings may be decorative; body copy remains ivory.
 - Copper/terracotta is a secondary signal for selected actions or special status, not a second competing primary colour.
 - Keep status meaning explicit with text; never rely on gold/green/red alone.
-- Validate WCAG 2.2 AA contrast for normal text, large text, controls, focus rings and disabled states. Adjust tokens where required and record final values in CSS.
+- Validate WCAG 2.2 AA contrast for normal text, large text, controls, focus rings and disabled states. Adjust tokens where required and record final values in CSS. **Phase 2 final values (24 Dec 2026):** `--muted-400` is `#B0B4A7` (4.95:1 on `--jungle-700`); copper text is limited to night surfaces and copper buttons use `--night-990` text; focus ring is `--gold-300` with a 3 px offset; disabled controls use `--muted-400` text plus a dashed border and no shadow; status tokens are in `src/styles/tokens.css` and measured by `tests/unit/design-tokens.test.ts`.
 
 ## 4. Material language
 

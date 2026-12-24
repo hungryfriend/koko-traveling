@@ -1,0 +1,197 @@
+/*
+ * Koko Traveling — Island Field Journal, Dark Edition
+ * Design tokens and self-hosted fonts (Phase 2).
+ * Final colour values are checked by tests/unit/design-tokens.test.ts.
+ */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces-latin-wght-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Core palette from docs/DESIGN.md. */
+  --night-990: #050a08;
+  --night-950: #09110e;
+  --night-900: #0d1914;
+  --jungle-850: #12251d;
+  --jungle-800: #183328;
+  --jungle-700: #244637;
+  --gold-500: #d6ad62;
+  --gold-300: #e9cc8d;
+  --copper-500: #c56f45;
+  --copper-400: #d9875f;
+  --ivory-100: #f4eedf;
+  --ivory-300: #d5cebe;
+  --muted-400: #b0b4a7; /* adjusted from #a6aa9d: 4.95:1 on jungle-700 */
+  --line-dark: #34473c;
+  --line-strong: #607d6b;
+  --paper-accent: #d8c49a;
+  --ink-on-paper: #1c241e;
+
+  /* Semantic surface and text roles. */
+  --bg-page: var(--night-950);
+  --bg-deep: var(--night-990);
+  --bg-surface: var(--jungle-850);
+  --bg-raised: var(--jungle-800);
+  --bg-hover: var(--jungle-700);
+  --text-primary: var(--ivory-100);
+  --text-secondary: var(--ivory-300);
+  --text-muted: var(--muted-400);
+  --text-disabled: var(--muted-400);
+  --accent: var(--gold-500);
+  --accent-strong: var(--gold-300);
+  --accent-warm: var(--copper-500);
+  --accent-warm-hover: var(--copper-400);
+  --on-accent: var(--night-990);
+  --focus-ring: var(--gold-300);
+  --border-subtle: var(--line-dark);
+  --border-strong: var(--line-strong);
+  --border-accent: rgb(214 173 98 / 0.55);
+  --border-accent-soft: rgb(214 173 98 / 0.28);
+
+  /* Status colours: always paired with a text label and a symbol. */
+  --status-success: #9ad8b4;
+  --status-success-bg: rgb(154 216 180 / 0.1);
+  --status-success-border: rgb(154 216 180 / 0.45);
+  --status-warning: #f2c879;
+  --status-warning-bg: rgb(242 200 121 / 0.1);
+  --status-warning-border: rgb(242 200 121 / 0.45);
+  --status-danger: #ffa08c;
+  --status-danger-bg: rgb(255 160 140 / 0.1);
+  --status-danger-border: rgb(255 160 140 / 0.45);
+  --status-info: #a9cdeb;
+  --status-info-bg: rgb(169 205 235 / 0.1);
+  --status-info-border: rgb(169 205 235 / 0.45);
+  --status-neutral: var(--muted-400);
+  --status-neutral-bg: rgb(176 180 167 / 0.08);
+  --status-neutral-border: rgb(176 180 167 / 0.4);
+
+  /* Decorative gradients and media tones. No component hard-codes colours. */
+  --surface-page:
+    radial-gradient(1100px 700px at 88% -10%, rgb(24 51 40 / 0.55), transparent 62%),
+    radial-gradient(900px 600px at -10% 24%, rgb(36 70 55 / 0.32), transparent 58%);
+  --surface-hero:
+    linear-gradient(120deg, rgb(5 10 8 / 0.96), rgb(13 25 20 / 0.9) 48%, rgb(18 37 29 / 0.86)),
+    url("/textures/topo-contours.svg") center / 620px auto;
+  --surface-panel:
+    radial-gradient(700px 380px at 85% 0%, rgb(36 70 55 / 0.45), transparent 65%),
+    linear-gradient(180deg, rgb(18 37 29 / 0.96), rgb(9 17 14 / 0.98));
+  --surface-menu-motif:
+    linear-gradient(160deg, rgb(24 51 40 / 0.7), rgb(5 10 8 / 0.9)),
+    url("/textures/topo-contours.svg") center / 480px auto;
+  --surface-detail-media:
+    linear-gradient(140deg, rgb(24 51 40 / 0.85), rgb(5 10 8 / 0.96)),
+    url("/textures/topo-contours.svg") center / 520px auto;
+  --media-overlay: linear-gradient(180deg, rgb(5 10 8 / 0.1), rgb(5 10 8 / 0.72));
+  --media-culture:
+    linear-gradient(140deg, rgb(197 111 69 / 0.55), rgb(18 37 29 / 0.92) 58%, rgb(5 10 8 / 0.98)),
+    url("/textures/topo-contours.svg") center / 380px auto;
+  --media-music:
+    linear-gradient(140deg, rgb(214 173 98 / 0.42), rgb(24 51 40 / 0.9) 56%, rgb(5 10 8 / 0.98)),
+    url("/textures/topo-contours.svg") center / 380px auto;
+  --media-food:
+    linear-gradient(140deg, rgb(197 111 69 / 0.5), rgb(36 70 55 / 0.86) 60%, rgb(5 10 8 / 0.98)),
+    url("/textures/topo-contours.svg") center / 380px auto;
+  --media-art:
+    linear-gradient(140deg, rgb(233 204 141 / 0.4), rgb(24 51 40 / 0.9) 55%, rgb(5 10 8 / 0.98)),
+    url("/textures/topo-contours.svg") center / 380px auto;
+  --media-nature:
+    linear-gradient(140deg, rgb(96 125 107 / 0.6), rgb(18 37 29 / 0.9) 55%, rgb(5 10 8 / 0.98)),
+    url("/textures/topo-contours.svg") center / 380px auto;
+  --media-sports:
+    linear-gradient(140deg, rgb(214 173 98 / 0.35), rgb(36 70 55 / 0.88) 55%, rgb(5 10 8 / 0.98)),
+    url("/textures/topo-contours.svg") center / 380px auto;
+  --media-community:
+    linear-gradient(140deg, rgb(197 111 69 / 0.4), rgb(18 37 29 / 0.9) 58%, rgb(5 10 8 / 0.98)),
+    url("/textures/topo-contours.svg") center / 380px auto;
+
+  /* Typography. Chinese falls back to the system CJK stack. */
+  --font-display:
+    "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, "Songti SC", "Noto Serif SC",
+    "SimSun", serif;
+  --font-body:
+    "Manrope", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-mono:
+    "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --text-display-xl: clamp(2.7rem, 6.4vw, 5.4rem);
+  --text-display-lg: clamp(2.1rem, 4.8vw, 3.6rem);
+  --text-h2: clamp(1.6rem, 2.8vw, 2.3rem);
+  --text-h3: clamp(1.2rem, 1.9vw, 1.5rem);
+  --text-lg: 1.125rem;
+  --text-md: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.78rem;
+
+  /* Layout, shape, spacing. */
+  --measure: 78rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Tactile depth. */
+  --shadow-tile: 0 1px 0 rgb(244 238 223 / 0.07) inset, 0 4px 10px rgb(0 0 0 / 0.25);
+  --shadow-raised:
+    0 1px 0 rgb(244 238 223 / 0.1) inset, 0 -1px 0 rgb(5 10 8 / 0.45) inset,
+    0 10px 24px rgb(0 0 0 / 0.32);
+  --shadow-raised-hover:
+    0 1px 0 rgb(244 238 223 / 0.14) inset, 0 -1px 0 rgb(5 10 8 / 0.4) inset,
+    0 14px 30px rgb(0 0 0 / 0.4);
+  --shadow-pressed: 0 2px 6px rgb(0 0 0 / 0.5) inset, 0 1px 0 rgb(244 238 223 / 0.04) inset;
+
+  /* Motion. */
+  --dur-fast: 140ms;
+  --dur-med: 220ms;
+  --dur-slow: 360ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

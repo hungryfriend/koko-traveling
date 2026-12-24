@@ -1,0 +1,44 @@
+---
+import { type Locale, translate } from "../../i18n";
+import type { SampleDateRailItem } from "../../styleguide/samples";
+
+interface Props {
+  locale: Locale;
+  items: SampleDateRailItem[];
+  href?: string;
+  class?: string;
+}
+
+const { locale, items, href = "#screen-events", class: className } = Astro.props;
+---
+
+<ul class:list={["date-rail", className]} aria-label={translate(locale, "sg.calendar.dateRailLabel")}>
+  {
+    items.map((item) => (
+      <li>
+        <a
+          class:list={[
+            "date-rail__item",
+            item.isToday && "date-rail__item--today",
+            item.isSelected && "date-rail__item--selected",
+          ]}
+          href={href}
+          aria-label={item.ariaLabel}
+          aria-current={item.isSelected ? "date" : undefined}
+        >
+          <span class="date-rail__weekday" aria-hidden="true">
+            {item.weekdayShort}
+          </span>
+          <span class="date-rail__day" aria-hidden="true">
+            {item.day}
+          </span>
+          {item.count > 0 && (
+            <span class="date-rail__count" aria-hidden="true">
+              {item.count}
+            </span>
+          )}
+        </a>
+      </li>
+    ))
+  }
+</ul>

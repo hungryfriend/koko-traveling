@@ -1,0 +1,145 @@
+---
+import { type Locale, translate } from "../../i18n";
+import { getSamples } from "../../styleguide/samples";
+import { productLinks } from "../../styleguide/nav";
+import EmptyState from "../agenda/EmptyState.astro";
+import AgendaItem from "../agenda/AgendaItem.astro";
+import CalendarMonth from "../calendar/CalendarMonth.astro";
+import FilterControls from "../calendar/FilterControls.astro";
+import SelectedDayPanel from "../calendar/SelectedDayPanel.astro";
+import EventCard from "../events/EventCard.astro";
+import BottomNav from "../navigation/BottomNav.astro";
+import SiteHeader from "../navigation/SiteHeader.astro";
+import Icon from "../ui/Icon.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const samples = getSamples(locale);
+const agendaPreview = samples.agendaGroups.flatMap((group) => group.events).slice(0, 3);
+---
+
+<section id="components" class="sg-section" aria-labelledby="components-title">
+  <div class="sg-section__head">
+    <p class="eyebrow">{translate(locale, "sg.toc.components")}</p>
+    <h2 id="components-title">{translate(locale, "sg.cards.title")}</h2>
+    <p class="section-intro">{translate(locale, "sg.cards.intro")}</p>
+  </div>
+
+  <div class="sg-grid sg-grid--2">
+    <div class="sg-panel">
+      <p class="sg-sublabel">{translate(locale, "sg.cards.featured")}</p>
+      <EventCard event={samples.featured} locale={locale} variant="featured" />
+    </div>
+    <div class="sg-panel">
+      <p class="sg-sublabel">{translate(locale, "sg.cards.standard")}</p>
+      <div class="stack-grid">
+        {
+          samples.upNext.slice(0, 2).map((event) => (
+            <EventCard event={event} locale={locale} />
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="sg-mt">
+    <div class="row-head">
+      <h3 class="row-head__title">{translate(locale, "sg.cards.upnext")}</h3>
+      <a class="row-head__link" href="#screens">
+        {translate(locale, "sg.screen.seeAll")}
+        <Icon name="arrow-right" class="icon--sm" />
+      </a>
+    </div>
+    <div class="event-grid">
+      {
+        samples.upNext.map((event) => (
+          <EventCard event={event} locale={locale} />
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="sg-mt">
+    <div class="sg-section__head">
+      <h3>{translate(locale, "sg.calendar.title")}</h3>
+      <p class="sg-caption">{translate(locale, "sg.calendar.intro")}</p>
+    </div>
+
+    <div class="sg-grid sg-grid--2">
+      <div class="sg-panel">
+        <p class="sg-sublabel">{translate(locale, "sg.calendar.filters")}</p>
+        <FilterControls locale={locale} />
+      </div>
+      <div class="sg-panel">
+        <p class="sg-sublabel">{translate(locale, "sg.calendar.selected")}</p>
+        <SelectedDayPanel
+          locale={locale}
+          title={samples.selectedDayLabel}
+          countText={samples.selectedDayCount}
+          events={samples.selectedDayEvents}
+        />
+      </div>
+    </div>
+
+    <div class="sg-grid sg-grid--2 sg-mt">
+      <div>
+        <p class="sg-sublabel">{translate(locale, "sg.calendar.month")}</p>
+        <CalendarMonth
+          locale={locale}
+          title={samples.calendarMonthTitle}
+          weekdays={samples.calendarWeekdays}
+          days={samples.calendarDays}
+        />
+      </div>
+      <div class="sg-grid">
+        <div class="sg-panel">
+          <p class="sg-sublabel">{translate(locale, "sg.calendar.agenda")}</p>
+          <div class="agenda-list">
+            {
+              agendaPreview.map((event) => (
+                <AgendaItem event={event} locale={locale} />
+              ))
+            }
+          </div>
+        </div>
+        <div class="sg-panel">
+          <p class="sg-sublabel">{translate(locale, "sg.calendar.empty")}</p>
+          <EmptyState locale={locale} />
+        </div>
+      </div>
+    </div>
+    <p class="sg-note sg-mt">{translate(locale, "sg.calendar.mapNote")}</p>
+  </div>
+</section>
+
+<section id="navigation" class="sg-section" aria-labelledby="navigation-title">
+  <div class="sg-section__head">
+    <p class="eyebrow">{translate(locale, "sg.toc.navigation")}</p>
+    <h2 id="navigation-title">{translate(locale, "sg.nav.title")}</h2>
+    <p class="section-intro">{translate(locale, "sg.nav.intro")}</p>
+    <p class="sg-note">{translate(locale, "sg.nav.previewNote")}</p>
+  </div>
+
+  <div class="sg-panel">
+    <p class="sg-sublabel">{translate(locale, "sg.nav.desktop")}</p>
+    <SiteHeader locale={locale} path="/styleguide/" links={productLinks(locale, "events")} showMenu={false} />
+  </div>
+
+  <div class="sg-grid sg-grid--2 sg-mt">
+    <div class="sg-panel">
+      <p class="sg-sublabel">{translate(locale, "sg.nav.mobile")}</p>
+      <div class="sg-phone-demo">
+        <SiteHeader locale={locale} path="/styleguide/" links={[]} compact={true} menuHref="#screen-menu" />
+      </div>
+    </div>
+    <div class="sg-panel">
+      <p class="sg-sublabel">{translate(locale, "sg.nav.bottom")}</p>
+      <div class="sg-phone-demo">
+        <BottomNav locale={locale} active="home" menuHref="#screen-menu" />
+      </div>
+    </div>
+  </div>
+</section>

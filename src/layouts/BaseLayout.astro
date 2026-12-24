@@ -1,7 +1,10 @@
 ---
-import { getSiteUrl, HTML_LANG, LOCALES } from '../config/site';
-import { languageName, localePath, type Locale, type UiKey, translate } from '../i18n';
-import '../styles/global.css';
+import { getSiteUrl, HTML_LANG, LOCALES } from "../config/site";
+import { localePath, type Locale, translate, type UiKey } from "../i18n";
+import SiteHeader from "../components/navigation/SiteHeader.astro";
+import "../styles/tokens.css";
+import "../styles/global.css";
+import "../styles/components.css";
 
 interface Props {
   locale: Locale;
@@ -9,18 +12,28 @@ interface Props {
   descriptionKey: UiKey;
   path?: string;
   noindex?: boolean;
+  flush?: boolean;
 }
 
-const { locale, titleKey, descriptionKey, path = '/', noindex = false } = Astro.props;
+const { locale, titleKey, descriptionKey, path = "/", noindex = false, flush = false } =
+  Astro.props;
 const siteUrl = getSiteUrl();
 const canonical = `${siteUrl}${localePath(locale, path)}`;
 const alternates = LOCALES.map((loc) => ({
   lang: HTML_LANG[loc],
   href: `${siteUrl}${localePath(loc, path)}`,
 }));
-const xDefault = `${siteUrl}${localePath('en', path)}`;
+const xDefault = `${siteUrl}${localePath("en", path)}`;
 const title = translate(locale, titleKey);
 const description = translate(locale, descriptionKey);
+const links = [
+  { label: translate(locale, "nav.home"), href: localePath(locale), current: path === "/" },
+  {
+    label: translate(locale, "nav.styleguide"),
+    href: localePath(locale, "/styleguide/"),
+    current: path === "/styleguide/",
+  },
+];
 ---
 
 <!doctype html>
@@ -34,36 +47,33 @@ const description = translate(locale, descriptionKey);
     <link rel="canonical" href={canonical} />
     {alternates.map((alt) => <link rel="alternate" hreflang={alt.lang} href={alt.href} />)}
     <link rel="alternate" hreflang="x-default" href={xDefault} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/fonts/manrope-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/fraunces-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
   </head>
   <body>
-    <a class="skip-link" href="#main">{translate(locale, 'skip.link')}</a>
-    <header class="site-header">
-      <a class="brand" href={localePath(locale)} aria-label={translate(locale, 'brand.home')}>
-        Koko Traveling
-      </a>
-      <nav aria-label={translate(locale, 'nav.language')}>
-        <ul class="lang-list">
-          {
-            LOCALES.map((loc) => (
-              <li>
-                <a
-                  href={localePath(loc, path)}
-                  hreflang={HTML_LANG[loc]}
-                  lang={HTML_LANG[loc]}
-                  aria-current={loc === locale ? 'true' : undefined}
-                >
-                  {languageName(loc)}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-    </header>
-    <main id="main"><slot /></main>
+    <a class="skip-link" href="#main">{translate(locale, "skip.link")}</a>
+    <SiteHeader locale={locale} path={path} links={links} showMenu={false} />
+    <main id="main" class:list={["site-main", flush && "site-main--flush"]}>
+      <slot />
+    </main>
     <footer class="site-footer">
-      <p>{translate(locale, 'footer.note')}</p>
-      <p>{translate(locale, 'footer.rights')}</p>
+      <div class="container site-footer__inner">
+        <p>{translate(locale, "footer.note")}</p>
+        <p>{translate(locale, "footer.rights")}</p>
+      </div>
     </footer>
   </body>
 </html>

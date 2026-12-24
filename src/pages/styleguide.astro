@@ -1,0 +1,30 @@
+---
+import { getSiteUrl } from "../config/site";
+import { translate } from "../i18n";
+
+const enUrl = `${getSiteUrl()}/en/styleguide/`;
+const zhUrl = `${getSiteUrl()}/zh/styleguide/`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content="0; url=/en/styleguide/" />
+    <title>Koko Traveling — Style guide</title>
+    <link rel="canonical" href={enUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="zh-Hans" href={zhUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <p>
+      {translate("en", "root.prompt")}
+      <a href="/en/styleguide/">{translate("en", "lang.en")}</a> ·
+      <a href="/zh/styleguide/">{translate("en", "lang.zh")}</a>
+    </p>
+  </body>
+</html>

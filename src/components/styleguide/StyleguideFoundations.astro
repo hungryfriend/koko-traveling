@@ -1,0 +1,197 @@
+---
+import { CATEGORY_KEYS } from "../../config/categories";
+import { type Locale, type UiKey, translate } from "../../i18n";
+import { STATUS_KINDS } from "../../styleguide/samples";
+import Button from "../ui/Button.astro";
+import CategoryStamp from "../ui/CategoryStamp.astro";
+import Icon from "../ui/Icon.astro";
+import StatusTag from "../ui/StatusTag.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const tokens: { name: string; roleKey: UiKey }[] = [
+  { name: "night-990", roleKey: "sg.token.night-990.role" },
+  { name: "night-950", roleKey: "sg.token.night-950.role" },
+  { name: "night-900", roleKey: "sg.token.night-900.role" },
+  { name: "jungle-850", roleKey: "sg.token.jungle-850.role" },
+  { name: "jungle-800", roleKey: "sg.token.jungle-800.role" },
+  { name: "jungle-700", roleKey: "sg.token.jungle-700.role" },
+  { name: "gold-500", roleKey: "sg.token.gold-500.role" },
+  { name: "gold-300", roleKey: "sg.token.gold-300.role" },
+  { name: "copper-500", roleKey: "sg.token.copper-500.role" },
+  { name: "ivory-100", roleKey: "sg.token.ivory-100.role" },
+  { name: "ivory-300", roleKey: "sg.token.ivory-300.role" },
+  { name: "muted-400", roleKey: "sg.token.muted-400.role" },
+  { name: "line-dark", roleKey: "sg.token.line-dark.role" },
+  { name: "paper-accent", roleKey: "sg.token.paper-accent.role" },
+  { name: "ink-on-paper", roleKey: "sg.token.ink-on-paper.role" },
+];
+---
+
+<section id="foundations" class="sg-section" aria-labelledby="foundations-title">
+  <div class="sg-section__head">
+    <p class="eyebrow">{translate(locale, "sg.toc.foundations")}</p>
+    <h2 id="foundations-title">{translate(locale, "sg.foundations.materials.title")}</h2>
+    <p class="section-intro">{translate(locale, "sg.foundations.materials.intro")}</p>
+  </div>
+
+  <div class="sg-panel">
+    <div class="sg-swatches">
+      {
+        tokens.map((token) => (
+          <div class="swatch">
+            <span class:list={["swatch__chip", `swatch--${token.name}`]} aria-hidden="true" />
+            <div>
+              <p class="swatch__name">{token.name}</p>
+              <p class="swatch__role">{translate(locale, token.roleKey)}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="sg-grid sg-grid--2 sg-mt">
+    <div class="sg-panel">
+      <h3>{translate(locale, "sg.contrast.title")}</h3>
+      <p class="sg-note">{translate(locale, "sg.contrast.note")}</p>
+    </div>
+
+    <div class="sg-panel">
+      <h3>{translate(locale, "sg.type.title")}</h3>
+      <p class="sg-note">{translate(locale, "sg.type.intro")}</p>
+      <div class="sg-type-specimen sg-mt">
+        <div class="sg-type-block">
+          <p class="sg-sublabel">{translate(locale, "sg.type.display.label")}</p>
+          <p class="sg-type-display">{translate(locale, "home.heading")}</p>
+        </div>
+        <div class="sg-type-block">
+          <p class="sg-sublabel">{translate(locale, "sg.type.body.label")}</p>
+          <p class="sg-type-body">{translate(locale, "sg.type.sample.body")}</p>
+        </div>
+        <div class="sg-type-block">
+          <p class="sg-sublabel">{translate(locale, "sg.type.mono.label")}</p>
+          <p class="sg-type-mono">{translate(locale, "sg.type.sample.mono")}</p>
+        </div>
+      </div>
+      <div class="sg-licenses sg-mt">
+        <span class="sg-note">{translate(locale, "sg.type.licenses")}</span>
+        <a href="/fonts/licenses/Fraunces-OFL.txt">Fraunces OFL</a>
+        <a href="/fonts/licenses/Manrope-OFL.txt">Manrope OFL</a>
+        <a href="/fonts/licenses/IBMPlexMono-OFL.txt">IBM Plex Mono OFL</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sg-grid sg-grid--2 sg-mt">
+    <div class="sg-panel">
+      <h3>{translate(locale, "sg.buttons.title")}</h3>
+      <p class="sg-note">{translate(locale, "sg.buttons.intro")}</p>
+
+      <div class="sg-demo-row">
+        <p class="sg-sublabel">{translate(locale, "sg.buttons.primary")}</p>
+        <div class="sg-stack">
+          <Button href="#components" icon="compass" iconAfter="arrow-right">
+            {translate(locale, "sg.buttons.explore")}
+          </Button>
+        </div>
+      </div>
+
+      <div class="sg-demo-row">
+        <p class="sg-sublabel">{translate(locale, "sg.buttons.secondary")}</p>
+        <div class="sg-stack">
+          <Button href="#components" variant="secondary" icon="calendar">
+            {translate(locale, "sg.buttons.calendar")}
+          </Button>
+          <Button href="#components" variant="quiet">
+            {translate(locale, "sg.buttons.quietAction")}
+          </Button>
+        </div>
+      </div>
+
+      <div class="sg-demo-row">
+        <p class="sg-sublabel">{translate(locale, "sg.buttons.copper")}</p>
+        <div class="sg-stack">
+          <Button href="#components" variant="copper" icon="star">
+            {translate(locale, "sg.buttons.sampleAction")}
+          </Button>
+        </div>
+      </div>
+
+      <div class="sg-demo-row">
+        <p class="sg-sublabel">{translate(locale, "sg.buttons.selected")}</p>
+        <div class="sg-stack">
+          <Button variant="secondary" pressed={true} icon="check">
+            {translate(locale, "sg.buttons.selected")}
+          </Button>
+          <a
+            class="btn btn--icon btn--secondary"
+            href="#navigation"
+            aria-label={translate(locale, "sg.buttons.iconLabel")}
+          >
+            <Icon name="menu" />
+          </a>
+        </div>
+      </div>
+
+      <div class="sg-demo-row">
+        <p class="sg-sublabel">{translate(locale, "sg.buttons.focus")}</p>
+        <div class="sg-stack">
+          <Button href="#components" class="demo-focus" icon="calendar">
+            {translate(locale, "sg.buttons.focus")}
+          </Button>
+        </div>
+      </div>
+
+      <div class="sg-demo-row">
+        <p class="sg-sublabel">{translate(locale, "sg.buttons.disabled")}</p>
+        <div class="sg-stack">
+          <Button variant="secondary" disabled>
+            {translate(locale, "sg.buttons.disabled")}
+          </Button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sg-panel">
+      <h3>{translate(locale, "sg.tags.title")}</h3>
+      <p class="sg-note">{translate(locale, "sg.tags.intro")}</p>
+
+      <div class="sg-demo-row">
+        <p class="sg-sublabel">{translate(locale, "sg.tags.categoryLabel")}</p>
+        <div class="sg-stack">
+          {
+            CATEGORY_KEYS.map((category, index) => (
+              <CategoryStamp category={category} locale={locale} selected={index === 0} />
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="sg-demo-row">
+        <p class="sg-sublabel">{translate(locale, "sg.tags.statusLabel")}</p>
+        <div class="sg-stack">
+          {
+            STATUS_KINDS.map((kind) => (
+              <StatusTag kind={kind} locale={locale} />
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="sg-demo-row">
+        <p class="sg-sublabel">{translate(locale, "sg.tags.priceLabel")}</p>
+        <div class="sg-stack">
+          <span class="tag tag--price">{translate(locale, "price.free")}</span>
+          <span class="tag tag--price">{translate(locale, "price.paid")}</span>
+          <span class="tag tag--price">{translate(locale, "price.donation")}</span>
+          <span class="tag tag--price">{translate(locale, "price.not_stated")}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

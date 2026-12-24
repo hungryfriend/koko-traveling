@@ -1,0 +1,29 @@
+---
+import { HTML_LANG, LOCALES } from "../../config/site";
+import { type Locale, languageName, localePath, translate } from "../../i18n";
+import Icon from "../ui/Icon.astro";
+
+interface Props {
+  locale: Locale;
+  path?: string;
+}
+
+const { locale, path = "/" } = Astro.props;
+---
+
+<nav class="lang-switch" aria-label={translate(locale, "nav.language")}>
+  <span class="lang-switch__globe"><Icon name="globe" /></span>
+  {
+    LOCALES.map((loc) => (
+      <a
+        href={localePath(loc, path)}
+        hreflang={HTML_LANG[loc]}
+        lang={HTML_LANG[loc]}
+        aria-current={loc === locale ? "true" : undefined}
+        aria-label={languageName(loc)}
+      >
+        {translate(locale, loc === "en" ? "lang.short.en" : "lang.short.zh")}
+      </a>
+    ))
+  }
+</nav>

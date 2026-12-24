@@ -1,0 +1,39 @@
+---
+import { type Locale, type UiKey, localePath, translate } from "../../i18n";
+import Icon from "../ui/Icon.astro";
+import type { IconName } from "../ui/icons";
+
+type BottomNavKey = "home" | "events" | "explore" | "stories" | "menu";
+
+interface Props {
+  locale: Locale;
+  active?: BottomNavKey;
+  menuHref?: string;
+  class?: string;
+}
+
+const { locale, active, menuHref = "#screen-menu", class: className } = Astro.props;
+
+const items: { key: BottomNavKey; labelKey: UiKey; icon: IconName; href: string }[] = [
+  { key: "home", labelKey: "nav.home", icon: "home", href: localePath(locale) },
+  { key: "events", labelKey: "nav.events", icon: "calendar", href: localePath(locale, "/events/") },
+  { key: "explore", labelKey: "nav.explore", icon: "map", href: `${localePath(locale)}#explore` },
+  { key: "stories", labelKey: "nav.stories", icon: "book", href: localePath(locale, "/stories/") },
+  { key: "menu", labelKey: "nav.menu", icon: "menu", href: menuHref },
+];
+---
+
+<nav class:list={["bottom-nav", className]} aria-label={translate(locale, "nav.primary")}>
+  {
+    items.map((item) => (
+      <a
+        class="bottom-nav__item"
+        href={item.href}
+        aria-current={active === item.key ? "page" : undefined}
+      >
+        <Icon name={item.icon} />
+        <span>{translate(locale, item.labelKey)}</span>
+      </a>
+    ))
+  }
+</nav>

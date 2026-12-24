@@ -1,0 +1,21 @@
+---
+import { type Locale, translate } from "../../i18n";
+import Button from "../ui/Button.astro";
+import Icon from "../ui/Icon.astro";
+
+interface Props {
+  locale: Locale;
+  href?: string;
+}
+
+const { locale, href = "#screen-events" } = Astro.props;
+---
+
+<div class="empty-state">
+  <span class="empty-state__icon"><Icon name="compass" /></span>
+  <p class="empty-state__title">{translate(locale, "sg.calendar.empty.title")}</p>
+  <p class="empty-state__body">{translate(locale, "sg.calendar.empty.body")}</p>
+  <Button href={href} variant="secondary" size="sm" icon="filter">
+    {translate(locale, "sg.calendar.empty.action")}
+  </Button>
+</div>

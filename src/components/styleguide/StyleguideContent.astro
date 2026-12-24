@@ -1,0 +1,45 @@
+---
+import { type Locale, translate } from "../../i18n";
+import Icon from "../ui/Icon.astro";
+import StyleguideComponents from "./StyleguideComponents.astro";
+import StyleguideFoundations from "./StyleguideFoundations.astro";
+import StyleguideScreens from "./StyleguideScreens.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<div class="sg-hero">
+  <div class="container sg-hero__inner">
+    <p class="eyebrow">{translate(locale, "sg.hero.eyebrow")}</p>
+    <h1>{translate(locale, "sg.hero.title")}</h1>
+    <p class="sg-hero__intro">{translate(locale, "sg.hero.intro")}</p>
+    <div class="sg-badges">
+      <span class="sg-badge">
+        <Icon name="compass" class="icon--sm" />
+        {translate(locale, "sg.hero.badge.phase")}
+      </span>
+      <span class="sg-badge">
+        <Icon name="info" class="icon--sm" />
+        {translate(locale, "sg.hero.badge.sample")}
+      </span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <nav class="sg-toc" aria-label={translate(locale, "sg.toc.label")}>
+    <a href="#foundations">{translate(locale, "sg.toc.foundations")}</a>
+    <a href="#components">{translate(locale, "sg.toc.components")}</a>
+    <a href="#navigation">{translate(locale, "sg.toc.navigation")}</a>
+    <a href="#screens">{translate(locale, "sg.toc.screens")}</a>
+    <a href="#accessibility">{translate(locale, "sg.toc.accessibility")}</a>
+  </nav>
+
+  <StyleguideFoundations locale={locale} />
+  <StyleguideComponents locale={locale} />
+  <StyleguideScreens locale={locale} />
+</div>

@@ -1,0 +1,28 @@
+---
+import { type Locale } from "../../i18n";
+import type { SampleEvent } from "../../styleguide/samples";
+import CategoryStamp from "../ui/CategoryStamp.astro";
+import Icon from "../ui/Icon.astro";
+import StatusTag from "../ui/StatusTag.astro";
+
+interface Props {
+  event: SampleEvent;
+  locale: Locale;
+  detailHref?: string;
+}
+
+const { event, locale, detailHref = "#screen-detail" } = Astro.props;
+---
+
+<div class="agenda-item">
+  <span class="agenda-item__time">{event.timeShort}</span>
+  <div class="agenda-item__body">
+    <h4 class="agenda-item__title"><a href={detailHref}>{event.title}</a></h4>
+    <div class="agenda-item__meta">
+      <span>{event.venue}</span>
+      <CategoryStamp category={event.category} locale={locale} static />
+      <StatusTag kind="verified" locale={locale} />
+    </div>
+  </div>
+  <Icon name="chevron-right" class="agenda-item__arrow" />
+</div>
